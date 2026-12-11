@@ -1,0 +1,58 @@
+# Clasificación del tipo de PQRS ciudadanas
+
+Proyecto final del curso de Modelos de Lenguaje (Maestría en Inteligencia Artificial, Universidad de La Sabana).
+Equipo: Sebastián, Noel, Edgar y Alejandro.
+
+Comparamos varios modelos para clasificar el tipo de una solicitud ciudadana (petición, queja, reclamo, solicitud, denuncia) con las PQRS de la Alcaldía de Flandes, Tolima, publicadas en datos.gov.co (conjunto `gb9w-jt96`).
+
+## Por dónde empezar
+
+| Si necesitas | Abre |
+|---|---|
+| Todas las cifras del proyecto, ya verificadas | [`HOJA_DE_CIFRAS.md`](HOJA_DE_CIFRAS.md) |
+| Qué pide la entrega y qué falta | [`REQUISITOS_ENTREGA.md`](REQUISITOS_ENTREGA.md) |
+| El texto que le toca a cada persona en el video | [`video/guia_grabacion.html`](video/guia_grabacion.html) (descárgalo y ábrelo en el navegador; trae teleprompter) |
+| El guion completo del video | [`video/guion.md`](video/guion.md) |
+| Las reglas de los gráficos | [`GUIA_GRAFICOS.md`](GUIA_GRAFICOS.md) |
+
+## Notebooks
+
+Todos están ejecutados y con sus salidas. Ninguno muestra textos de las solicitudes.
+
+| Notebook | Qué hace |
+|---|---|
+| `01_datos_y_lineas_base.ipynb` | Datos, particiones, clase mayoritaria y TF-IDF con regresión logística |
+| `02_beto_y_lora.ipynb` | BETO con ajuste completo y con LoRA, tres semillas |
+| `02_beto_y_lora_colab.ipynb` | La misma corrida preparada para Colab |
+| `03_modelo_con_ejemplos.ipynb` | Qwen 2.5 de 7B con 15 ejemplos |
+| `04_modelo_con_ejemplos_gemma.ipynb` | Gemma 4 de 12B con 15 ejemplos |
+| `06_modelos_pequenos_con_ejemplos.ipynb` | Ministral 3 de 8B, K2-Horizon de 7B y Nanbeige de 3B (exploratorio) |
+| `07_analisis_de_errores.ipynb` | Dónde y cómo se equivoca cada modelo |
+
+Para el informe, el más útil es el **07** junto con la hoja de cifras.
+
+## Carpetas
+
+- `resultados/`: métricas y predicciones de cada modelo. De aquí sale cualquier cifra.
+- `figuras/`: gráficos. Las `05a`, `05b` y `05c` son la versión nueva, en revisión.
+- `dashboard/`: tablero en HTML con los resultados.
+- `presentacion/`: presentación del avance. **Está desactualizada** (una sola semilla); se va a rehacer.
+- `video/`: guion, guía de grabación y el código de las escenas.
+- `anotacion/`: código del ejercicio de anotación a ciegas.
+- `replica_t3/`: réplica independiente de la primera fase.
+
+## Qué no está aquí y por qué
+
+- **Los datos** (`datos/`): las solicitudes pueden traer nombres, cédulas, correos y direcciones. Se descargan de [datos.gov.co](https://www.datos.gov.co/resource/gb9w-jt96) y se guardan como `datos/pqrs_flandes_gb9w-jt96.xlsx`.
+- **Las planillas de anotación y su clave**: contienen textos de solicitudes. Se comparten por aparte.
+- **Las voces y el video**: pesan demasiado y las voces son de personas. El video se comparte por enlace.
+
+## Reproducir
+
+Los notebooks 01 y 07 corren en un computador normal. Los 02, 03, 04 y 06 necesitan GPU (se corrieron en Colab).
+Los gráficos nuevos se generan con:
+
+```bash
+uv run --with altair --with vl-convert-python python graficos_errores.py
+python hoja_de_cifras.py
+```

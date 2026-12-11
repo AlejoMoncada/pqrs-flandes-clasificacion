@@ -1,0 +1,64 @@
+{
+ "a": {
+  "n": 40,
+  "texto": "Buenos días, quisiera saber qué documentos necesito y cuál es el horario para obtener el certificado de residencia.",
+  "salida": "Solicitud de información\nSe asigna automáticamente: confianza de 75 %, umbral de 50 %",
+  "cajas": {
+   "t": [
+    32,
+    331.1875,
+    592.9375,
+    150
+   ],
+   "ver": [
+    668.9375,
+    233.1875,
+    539.0625,
+    82
+   ],
+   "prob": [
+    668.9375,
+    331.1875,
+    539.0625,
+    140.5
+   ],
+   "pal": [
+    668.9375,
+    485.6875,
+    539.0625,
+    87.375
+   ]
+  }
+ },
+ "b": {
+  "n": 39,
+  "texto": "Denuncio que un vecino está construyendo sin licencia e invadiendo el espacio público, pido que hagan una visita.",
+  "salida": "Queja\nPasa a revisión humana: confianza de 24 %, umbral de 50 %",
+  "cajas": {
+   "t": [
+    32,
+    331.1875,
+    592.9375,
+    150
+   ],
+   "ver": [
+    668.9375,
+    233.1875,
+    539.0625,
+    82
+   ],
+   "prob": [
+    668.9375,
+    331.1875,
+    539.0625,
+    140.5
+   ],
+   "pal": [
+    668.9375,
+    485.6875,
+    539.0625,
+    87.375
+   ]
+  }
+ }
+}

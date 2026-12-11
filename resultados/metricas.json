@@ -1,0 +1,194 @@
+{
+  "conteos": {
+    "filas": 4643,
+    "canal_formal": 1412,
+    "sin_duplicados": 1353,
+    "clases_evaluables": 5,
+    "casos_clases_evaluables": 1322
+  },
+  "calidad": {
+    "textos_identicos_con_etiqueta_distinta": 6,
+    "pares_casi_duplicados_sim_0.80": 61,
+    "pares_casi_duplicados_con_etiqueta_distinta": 11,
+    "textos_de_3_palabras_o_menos": 10,
+    "pares_casi_duplicados_en_pliegues_distintos": 50
+  },
+  "clases_evaluables": [
+    "Petición",
+    "Solicitud de información",
+    "Reclamo",
+    "Queja",
+    "Denuncia"
+  ],
+  "B0": {
+    "macro_f1": 0.14722092480149462,
+    "ic95": [
+      0.14722092480149462,
+      0.14722092480149462
+    ],
+    "exactitud": 0.5824094604582409,
+    "por_clase": {
+      "Petición": {
+        "precision": 0.5824094604582409,
+        "recall": 1.0,
+        "recall_ic95": [
+          1.0,
+          1.0
+        ],
+        "f1": 0.7361046240074731,
+        "f1_ic95": [
+          0.7361046240074731,
+          0.7361046240074731
+        ],
+        "n": 788
+      },
+      "Solicitud de información": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "recall_ic95": [
+          0.0,
+          0.0
+        ],
+        "f1": 0.0,
+        "f1_ic95": [
+          0.0,
+          0.0
+        ],
+        "n": 282
+      },
+      "Reclamo": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "recall_ic95": [
+          0.0,
+          0.0
+        ],
+        "f1": 0.0,
+        "f1_ic95": [
+          0.0,
+          0.0
+        ],
+        "n": 117
+      },
+      "Queja": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "recall_ic95": [
+          0.0,
+          0.0
+        ],
+        "f1": 0.0,
+        "f1_ic95": [
+          0.0,
+          0.0
+        ],
+        "n": 114
+      },
+      "Denuncia": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "recall_ic95": [
+          0.0,
+          0.0
+        ],
+        "f1": 0.0,
+        "f1_ic95": [
+          0.0,
+          0.0
+        ],
+        "n": 21
+      }
+    }
+  },
+  "B1": {
+    "macro_f1": 0.43246406149635186,
+    "ic95": [
+      0.38282304171746473,
+      0.48278408288646035
+    ],
+    "exactitud": 0.5691056910569106,
+    "por_clase": {
+      "Petición": {
+        "precision": 0.7363770250368189,
+        "recall": 0.6345177664974619,
+        "recall_ic95": [
+          0.6015228426395939,
+          0.6675444162436548
+        ],
+        "f1": 0.6816632583503749,
+        "f1_ic95": [
+          0.6539961361663102,
+          0.7065168674966282
+        ],
+        "n": 788
+      },
+      "Solicitud de información": {
+        "precision": 0.4883720930232558,
+        "recall": 0.5957446808510638,
+        "recall_ic95": [
+          0.5390070921985816,
+          0.6524822695035462
+        ],
+        "f1": 0.536741214057508,
+        "f1_ic95": [
+          0.4927042498662685,
+          0.5764423556895553
+        ],
+        "n": 282
+      },
+      "Reclamo": {
+        "precision": 0.29931972789115646,
+        "recall": 0.37606837606837606,
+        "recall_ic95": [
+          0.2905982905982906,
+          0.46153846153846156
+        ],
+        "f1": 0.3333333333333333,
+        "f1_ic95": [
+          0.26470302128633555,
+          0.4
+        ],
+        "n": 117
+      },
+      "Queja": {
+        "precision": 0.29878048780487804,
+        "recall": 0.4298245614035088,
+        "recall_ic95": [
+          0.34210526315789475,
+          0.5177631578947367
+        ],
+        "f1": 0.35251798561151076,
+        "f1_ic95": [
+          0.28266062807943065,
+          0.4155666267106183
+        ],
+        "n": 114
+      },
+      "Denuncia": {
+        "precision": 0.4,
+        "recall": 0.19047619047619047,
+        "recall_ic95": [
+          0.047619047619047616,
+          0.38095238095238093
+        ],
+        "f1": 0.25806451612903225,
+        "f1_ic95": [
+          0.0689080459770115,
+          0.4666666666666667
+        ],
+        "n": 21
+      }
+    }
+  },
+  "estabilidad_B1": {
+    "particion_semilla_7": 0.42243835221665743,
+    "particion_semilla_2026": 0.43177535224057273,
+    "casi_duplicados_agrupados": 0.41214390028152914
+  },
+  "errores_B1": {
+    "total": 583,
+    "peticion_vs_solicitud_info": 238,
+    "proporcion": 0.40823327615780447
+  },
+  "latencia_p95_ms_mac": 2.9130473085388076
+}

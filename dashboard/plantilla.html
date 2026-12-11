@@ -1,0 +1,105 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clasificador de PQRS · Flandes, Tolima</title>
+<style>
+:root{--tinta:#1c2530;--suave:#5b6673;--linea:#dfe4ea;--fondo:#f6f8fa;--azul:#2267b8;--azulc:#e4eef9;--ambar:#9a5b00;--ambarc:#fdf1dc;--gris:#b4bcc6}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tinta);background:#fff;font-variant-numeric:tabular-nums}
+main,header>div,.barra>div{max-width:1240px;margin:auto;padding:0 32px}
+header{padding:36px 0 26px}h1{font-size:34px;line-height:1.15;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance;max-width:22em}
+header p{margin:0;color:var(--suave);max-width:70ch}h2{font-size:22px;letter-spacing:-.01em;margin:0 0 4px}h3{font-size:16px;margin:0 0 2px}
+.nota{color:var(--suave);font-size:14px;margin:0 0 16px;max-width:68ch}section{padding:34px 0;border-top:1px solid var(--linea)}
+.demo{display:grid;grid-template-columns:1.1fr 1fr;gap:44px}textarea{width:100%;min-height:150px;font:inherit;font-size:17px;padding:14px;border:1px solid #aab4bf;border-radius:8px;resize:vertical;color:inherit}
+:focus-visible{outline:3px solid #8bb8ea;outline-offset:2px}.ej{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+button{font:inherit;font-size:14px;cursor:pointer;border:1px solid #c3cbd4;background:#fff;color:inherit;border-radius:7px;padding:7px 12px}button:hover{background:var(--fondo)}
+button:disabled{color:#78828d;cursor:not-allowed;background:var(--fondo)}button[aria-pressed=true]{background:var(--azul);color:#fff;border-color:var(--azul)}
+.ver{border-radius:8px;padding:14px 18px;margin-bottom:16px;background:var(--azulc)}.ver.h{background:var(--ambarc)}.ver b{font-size:24px;display:block;line-height:1.25}.ver.h .d{color:var(--ambar)}.ver .d{font-weight:600;color:var(--azul)}
+.fila{display:grid;grid-template-columns:190px 1fr 54px;gap:12px;align-items:center;font-size:15px;margin:7px 0}.pista{height:14px;background:var(--fondo);border-radius:3px;position:relative}.pista i{display:block;height:100%;background:var(--azul);border-radius:0 4px 4px 0}.fila.o i{background:var(--gris)}.fila span:last-child{text-align:right}
+.pal{margin-top:14px;font-size:16px;line-height:1.9;overflow-wrap:anywhere}.pal mark{color:inherit;border-radius:3px;padding:1px 2px}
+.barra{position:sticky;top:0;background:#fff;border-block:1px solid var(--linea);z-index:5;padding:12px 0}.barra>div{display:flex;gap:26px;align-items:end;flex-wrap:wrap}
+.barra label,.barra .g>span{display:block;font-size:13px;color:var(--suave);margin-bottom:4px}.seg{display:flex;gap:6px}select{font:inherit;font-size:14px;padding:7px 8px;border:1px solid #c3cbd4;border-radius:7px;background:#fff;color:inherit}
+.cifras{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;padding:28px 0 32px}.cifras b{display:block;font-size:36px;letter-spacing:-.02em;line-height:1.15}.cifras span{color:var(--suave);font-size:14px;display:block}.cifras em{font-style:normal;font-size:15px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:56px}svg{width:100%;height:auto;display:block;overflow:visible}svg text{font-size:13px;fill:var(--tinta)}svg .s{fill:var(--suave)}
+input[type=range]{width:100%;accent-color:var(--azul);height:26px}.um{display:flex;justify-content:space-between;font-size:15px}
+table{border-collapse:separate;border-spacing:3px;width:100%;font-size:14px;table-layout:fixed}th{font-weight:500;color:var(--suave);padding:4px;text-align:center;line-height:1.2}th[scope=row]{text-align:right;color:var(--tinta);padding-right:8px}td{text-align:center;padding:9px 2px;border-radius:4px;line-height:1.25}td small{display:block;font-size:12px}td.dg{outline:2px solid var(--tinta);outline-offset:-2px}
+#tip{position:fixed;pointer-events:none;background:var(--tinta);color:#fff;font-size:13px;padding:6px 10px;border-radius:6px;opacity:0;max-width:280px;z-index:9}footer{border-top:1px solid var(--linea);padding:22px 0 48px;color:var(--suave);font-size:14px}footer p{max-width:85ch;margin:0 0 8px}
+@media(max-width:900px){.demo,.dos{grid-template-columns:1fr;gap:32px}.cifras{grid-template-columns:1fr 1fr}main,header>div,.barra>div{padding:0 18px}.barra{position:static}h1{font-size:27px}.fila{grid-template-columns:130px 1fr 50px}.seg{flex-wrap:wrap}table{font-size:12px}}
+</style></head><body>
+<header><div><h1>¿Puede un modelo ordenar las PQRS de una alcaldía?</h1><p id="sub"></p></div></header>
+<main><section class="demo"><div><h2>Prueba el clasificador</h2><p class="nota">Escribe una solicitud. TF-IDF responde aquí mismo, sin enviar el texto a internet.</p>
+<label for="t" class="nota">Texto de la solicitud</label><textarea id="t"></textarea><div class="ej" id="ej"></div><p class="nota" style="margin-top:10px">Los ejemplos fueron redactados para la demostración; no son casos reales.</p></div>
+<div aria-live="polite"><div id="ver" class="ver"></div><div id="prob"></div><div class="pal" id="pal"></div></div></section></main>
+<div class="barra"><div><div class="g"><span>Modelo evaluado</span><div class="seg" id="mods"></div></div>
+<div class="g"><label for="fa">Año</label><select id="fa"></select></div><div class="g"><label for="fl">Longitud del texto</label><select id="fl"><option value="0,9999">Todas</option><option value="0,30">Hasta 30 palabras</option><option value="31,100">31 a 100 palabras</option><option value="101,9999">Más de 100 palabras</option></select></div><button id="rst">Quitar filtros</button></div></div>
+<main><div class="cifras" id="cif"></div>
+<section class="dos" style="border-top:0;padding-top:4px"><div><h2>¿Cuánto se puede automatizar?</h2><p class="nota">Si la confianza no llega al umbral, el caso pasa a una persona. Mueve el umbral y observa el equilibrio.</p>
+<div class="um"><label for="u">Umbral de confianza</label><b id="uv"></b></div><input type="range" id="u" min="20" max="90" value="50"><div id="curva"></div></div>
+<div><h2>Comparación de modelos</h2><p class="nota">Macro-F1 de las cinco clases evaluables, con intervalo del 95 %. La meta del proyecto es 0,70.</p><div id="comp"></div></div></section>
+<section class="dos"><div><h2>F1 por tipo de solicitud</h2><p class="nota">Con pocos casos, el intervalo se ensancha y la cifra es menos segura.</p><div id="f1"></div></div>
+<div><h2>Qué confunde con qué</h2><p class="nota" id="mn"></p><div style="overflow-x:auto"><table id="cm"></table></div></div></section></main>
+<footer><main><p>Datos: PQRSD Flandes, Alcaldía de Flandes (Tolima), datos.gov.co, gb9w-jt96. Canal formal sin duplicados: 1.353 solicitudes. Evaluación con cinco pliegues: cada caso se predice con un modelo que no lo vio. Intervalos por bootstrap estratificado.</p><p>Las etiquetas originales las asignó una persona y pueden tener errores. El clasificador de arriba se ajustó con todos los casos; las métricas provienen de la validación cruzada.</p><p>Proyecto final de Modelos de lenguaje de gran escala, Universidad de La Sabana. Juan Sebastián Bravo, William Alejandro Moncada, Noel Eduardo Pérez y Edgar Julián Méndez.</p></main></footer><div id="tip"></div>
+<script>
+const D=/*DATOS*/null;
+const $=i=>document.getElementById(i),CL=D.clases,E=D.nEval,f=(x,d=2)=>x==null||isNaN(x)?'–':x.toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d}),pc=(x,d=0)=>f(x*100,d)+' %';
+// ---------- clasificador ----------
+const bin=(s,T)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer)};
+const K=bin(D.clf.k,Float64Array),IDF=bin(D.clf.idf,Float32Array),W=bin(D.clf.w,Int16Array),MAP=new Map();K.forEach((k,i)=>MAP.set(k,i));const C=CL.length;
+function h53(s){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}
+a=Math.imul(a^a>>>16,2246822507);a^=Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507);b^=Math.imul(a^a>>>13,3266489909);return 4294967296*(2097151&b)+(a>>>0)}
+const norm=s=>s.toLowerCase().normalize('NFKD').replace(/\p{M}/gu,'');
+function clasificar(txt){const s=norm(txt),tok=s.match(/[\p{L}\p{N}_]{2,}/gu)||[],gr=[new Map(),new Map()];
+ const add=(g,t,o)=>{const e=gr[g].get(t);e?(e.n++,e.o.add(o)):gr[g].set(t,{n:1,o:new Set([o])})};
+ tok.forEach((t,i)=>{add(0,t,t);if(i)add(0,tok[i-1]+' '+t,t)});
+ for(const w of s.split(/\s+/).filter(Boolean)){const a=Array.from(' '+w+' ');for(let n=3;n<=5;n++){let o=0;add(1,a.slice(0,n).join(''),w);while(o+n<a.length){o++;add(1,a.slice(o,o+n).join(''),w)}if(!o)break}}
+ const z=D.clf.b.slice(),por=new Map();
+ gr.forEach((m,g)=>{const L=[];let q=0;for(const[t,e]of m){const i=MAP.get(h53((g?'c:':'w:')+t));if(i===undefined)continue;const v=(1+Math.log(e.n))*IDF[i];q+=v*v;L.push([i,v,e.o])}q=Math.sqrt(q)||1;
+  for(const[i,v,o]of L){const c=Array.from({length:C},(_,k)=>W[i*C+k]*D.clf.esc*v/q),mu=c.reduce((a,b)=>a+b)/C;c.forEach((x,k)=>z[k]+=x);for(const w of o){const y=w.replace(/[^\p{L}\p{N}_]/gu,'');if(!por.has(y))por.set(y,Array(C).fill(0));const p=por.get(y);c.forEach((x,k)=>p[k]+=(x-mu)/o.size)}}});
+ const M=Math.max(...z),e=z.map(x=>Math.exp(x-M)),S=e.reduce((a,b)=>a+b);return{p:e.map(x=>x/S),por,tok:tok.length}}
+// ---------- métricas ----------
+const st={m:1,u:.5};let idx=[];
+function cm(p,I){const m=Array.from({length:C},()=>Array(C).fill(0));for(const i of I)m[D.y[i]][p[i]]++;return m}
+function f1s(m){return Array.from({length:E},(_,k)=>{let r=0,c=0;for(let j=0;j<C;j++){r+=m[k][j];c+=m[j][k]}return r+c?2*m[k][k]/(r+c):0})}
+const med=a=>a.reduce((x,y)=>x+y,0)/a.length,q=(a,p)=>{const h=(a.length-1)*p,l=Math.floor(h);return a[l]+(h-l)*((a[l+1]??a[l])-a[l])};
+function rng(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const memo=new Map();
+function evalua(mi){const key=mi+$('fa').value+'|'+$('fl').value;if(memo.has(key))return memo.get(key);const R=D.modelos[mi].runs,pr=[...Array(E).keys()].filter(k=>idx.some(i=>D.y[i]===k));
+ const F=R.map(r=>f1s(cm(r.p,idx))),por=Array.from({length:E},(_,k)=>med(F.map(x=>x[k]))),mac=v=>med(pr.map(k=>v[k]));
+ const g=Array.from({length:C},(_,k)=>idx.filter(i=>D.y[i]===k)),rd=rng(42),B=[],BK=Array.from({length:E},()=>[]);
+ for(let b=0;b<1000;b++){const s=[];for(const a of g)for(let j=0;j<a.length;j++)s.push(a[rd()*a.length|0]);const v=R.map(r=>f1s(cm(r.p,s))),z=Array.from({length:E},(_,k)=>med(v.map(x=>x[k])));B.push(mac(z));z.forEach((x,k)=>BK[k].push(x))}
+ B.sort((a,b)=>a-b);BK.forEach(a=>a.sort((x,y)=>x-y));
+ const o={por,macro:pr.length?mac(por):NaN,ic:[q(B,.025),q(B,.975)],ick:BK.map(a=>[q(a,.025),q(a,.975)]),n:g.map(a=>a.length),pr,ac:med(R.map(r=>idx.filter(i=>r.p[i]===D.y[i]).length/idx.length))};memo.set(key,o);return o}
+const auto=u=>{const r=D.modelos[st.m].runs[0];if(!r.c)return null;const a=idx.filter(i=>r.c[i]>=u);return{n:a.length,c:a.length/idx.length,a:a.length?a.filter(i=>r.p[i]===D.y[i]).length/a.length:NaN}};
+// ---------- vistas ----------
+const barrasF=(w,filas,meta)=>{const x0=170,x1=w-62,X=v=>x0+v*(x1-x0),H=44;let s=`<svg viewBox="0 0 ${w} ${filas.length*H+40}" role="img" aria-label="Valores con intervalo del 95 %">`;
+ for(const v of[0,.25,.5,.75,1])s+=`<line x1="${X(v)}" x2="${X(v)}" y1="4" y2="${filas.length*H}" stroke="#e8ecf0"/><text class="s" x="${X(v)}" y="${filas.length*H+20}" text-anchor="middle">${f(v)}</text>`;
+ if(meta)s+=`<line x1="${X(meta)}" x2="${X(meta)}" y1="0" y2="${filas.length*H}" stroke="#5b6673" stroke-dasharray="5 4"/><text class="s" x="${X(meta)+6}" y="10">Meta</text>`;
+ filas.forEach((r,i)=>{const y=i*H+H/2;s+=`<text x="${x0-12}" y="${y+(r.n?-2:5)}" text-anchor="end" ${r.sel?'font-weight="700"':''}>${r.t}</text>`;if(r.n)s+=`<text class="s" x="${x0-12}" y="${y+14}" text-anchor="end" style="font-size:12px">${r.n}</text>`;
+ if(r.v==null){s+=`<text class="s" x="${x0+8}" y="${y+5}">${r.p}</text>`;return}
+ s+=`<g data-t="${r.t}: ${f(r.v,3)}. Intervalo: ${f(r.ic[0],3)} a ${f(r.ic[1],3)}"><rect x="${x0}" y="${y-18}" width="${x1-x0}" height="36" fill="transparent"/><rect x="${x0}" y="${y-9}" width="${Math.max(0,X(r.v)-x0)}" height="18" rx="3" fill="${r.sel===false?'var(--gris)':'var(--azul)'}"/><path d="M${X(r.ic[0])} ${y}H${X(r.ic[1])}M${X(r.ic[0])} ${y-5}v10M${X(r.ic[1])} ${y-5}v10" stroke="#1c2530" stroke-width="1.5" fill="none"/></g><text x="${w}" y="${y+5}" text-anchor="end" font-weight="600">${f(r.v)}</text>`});return s+'</svg>'};
+function curva(){const A=auto(st.u);$('uv').textContent=pc(st.u);if(!A){$('curva').innerHTML='<p class="nota">La clase mayoritaria no calcula confianza.</p>';return}
+ const w=560,h=270,x0=44,x1=w-10,y0=h-34,X=u=>x0+(u-.2)/.7*(x1-x0),Y=v=>y0-v*(y0-12);let a='',c='',s=`<svg viewBox="0 0 ${w} ${h+4}" role="img" aria-label="Cobertura y acierto según el umbral">`;
+ for(const v of[0,.25,.5,.75,1])s+=`<line x1="${x0}" x2="${x1}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e8ecf0"/><text class="s" x="${x0-8}" y="${Y(v)+4}" text-anchor="end">${pc(v)}</text>`;for(const u of[.2,.4,.6,.8])s+=`<text class="s" x="${X(u)}" y="${h-12}" text-anchor="middle">${pc(u)}</text>`;
+ for(let u=20;u<=90;u++){const r=auto(u/100);c+=(c?'L':'M')+X(u/100)+' '+Y(r.c);if(r.n>=15)a+=(a?'L':'M')+X(u/100)+' '+Y(r.a)}
+ s+=`<path d="${c}" fill="none" stroke="#8793a1" stroke-width="2.5"/><path d="${a}" fill="none" stroke="var(--azul)" stroke-width="2.5"/><line x1="${X(st.u)}" x2="${X(st.u)}" y1="8" y2="${y0}" stroke="#1c2530" stroke-dasharray="4 4"/><circle cx="${X(st.u)}" cy="${Y(A.c)}" r="6" fill="#8793a1" stroke="#fff" stroke-width="2"/>`;if(A.n>=15)s+=`<circle cx="${X(st.u)}" cy="${Y(A.a)}" r="6" fill="var(--azul)" stroke="#fff" stroke-width="2"/>`;
+ $('curva').innerHTML=s+`</svg><div class="um" style="gap:20px"><span><b style="color:var(--azul)">━ Acierto: ${A.n?pc(A.a):'–'}</b><br><small>en los casos automáticos${A.n<15?', muy pocos para confiar':''}</small></span><span><b style="color:#5b6673">━ Automáticos: ${pc(A.c)}</b><br><small>${A.n} de ${idx.length.toLocaleString("es-CO")}; el resto pasa a una persona</small></span></div>`}
+function pinta(){const[a,b]=$('fl').value.split(',').map(Number),an=$('fa').value;idx=D.y.map((_,i)=>i).filter(i=>(!an||D.anio[i]==an)&&D.pal[i]>=a&&D.pal[i]<=b);const M=D.modelos[st.m],R=evalua(st.m);
+ [...$('mods').children].forEach((x,i)=>x.setAttribute('aria-pressed',i===st.m));
+ const vB=evalua(1),dif=R.macro-vB.macro;
+ $('cif').innerHTML=`<div><span>Macro-F1</span><b>${f(R.macro)}</b><em>entre ${f(R.ic[0])} y ${f(R.ic[1])}</em></div><div><span>Distancia a la meta de 0,70</span><b>${R.macro>=.7?'Cumplida':f(.7-R.macro)}</b><em>${st.m===1?'TF-IDF es la línea base':(dif>=0?'+':'−')+f(Math.abs(dif))+' frente a TF-IDF'}</em></div><div><span>Acierto total</span><b>${pc(R.ac)}</b><em>${st.m?'decir siempre «Petición»: '+pc(evalua(0).ac):'siempre responde «Petición»'}</em></div><div><span>Casos evaluados</span><b>${idx.length.toLocaleString('es-CO')}</b><em>${idx.length<150?'pocos: lee con cautela':'solicitudes del canal formal'}</em></div>`;
+ $('comp').innerHTML=barrasF(560,D.modelos.map((m,i)=>m.runs.length?{t:m.n,v:evalua(i).macro,ic:evalua(i).ic,sel:i===st.m,n:m.runs.length>1?m.runs.length+' semillas':''}:{t:m.k==='M3'?'Modelo con ejemplos':m.n,v:null,p:'Pendiente de ejecutar'}),.7);
+ $('f1').innerHTML=barrasF(560,[...Array(E).keys()].map(k=>R.n[k]?{t:CL[k],n:R.n[k]+' casos',v:R.por[k],ic:R.ick[k]}:{t:CL[k],v:null,p:'Sin casos con este filtro'}));
+ const m=cm(M.runs[0].p,idx);$('mn').textContent='Cada fila es la etiqueta original; cada columna, la predicción. El borde marca los aciertos.'+(M.runs.length>1?' Semilla '+M.runs[0].s+'.':'');
+ const cor=['Petición','Solicitud de info.','Reclamo','Queja','Denuncia','Otras'],ag=Array.from({length:E+1},(_,i)=>Array.from({length:E+1},(_,j)=>{let s=0;for(let a=i;a<(i<E?i+1:C);a++)for(let b=j;b<(j<E?j+1:C);b++)s+=m[a][b];return s}));
+ $('cm').innerHTML='<tr><td style="width:22%"></td>'+cor.map(c=>`<th scope="col">${c}</th>`).join('')+'</tr>'+ag.map((r,i)=>{const n=r.reduce((a,b)=>a+b);return`<tr><th scope="row">${cor[i]}</th>`+r.map((v,j)=>{const p=n?v/n:0,l=96-p*56;return`<td class="${i===j?'dg':''}" style="background:hsl(212 ${30+p*38}% ${l}%);color:${l<58?'#fff':'#1c2530'}" data-t="${v} de ${n} casos de ${cor[i]} se clasificaron como ${cor[j]}">${v}<small>${pc(p)}</small></td>`}).join('')+'</tr>'}).join('');curva();demo()}
+const EJ=[['Arreglo de una vía','Solicito que la alcaldía repare los huecos de la calle principal del barrio, porque con la lluvia se volvió intransitable.'],['Copia de un documento','Buenos días, quisiera saber qué documentos necesito y cuál es el horario para obtener el certificado de residencia.'],['Cobro de predial','Me llegó el recibo del impuesto predial con un valor que ya pagué en marzo. Reclamo que corrijan el cobro y actualicen el sistema.'],['Mala atención','Quiero presentar una queja por el mal trato que recibí de un funcionario en la ventanilla, fue grosero y no me atendió.'],['Obra sin permiso','Denuncio que un vecino está construyendo sin licencia e invadiendo el espacio público, pido que hagan una visita.']];
+function demo(){const t=$('t').value.trim(),v=$('ver');if(t.split(/\s+/).length<4){v.className='ver';v.innerHTML='Escribe al menos cuatro palabras.';$('prob').innerHTML=$('pal').innerHTML='';return}
+ const r=clasificar(t),o=r.p.map((p,k)=>[p,k]).sort((a,b)=>b[0]-a[0]),[p,k]=o[0],h=p<st.u;v.className='ver'+(h?' h':'');
+ v.innerHTML=`<b>${CL[k]}</b><span class="d">${h?'Pasa a revisión humana':'Se asigna automáticamente'}</span>: confianza de ${pc(p)}, umbral de ${pc(st.u)}`;
+ $('prob').innerHTML=o.slice(0,5).map(([p,j],i)=>`<div class="fila ${i?'o':''}"><span>${CL[j]}</span><div class="pista"><i style="width:${p*100}%"></i></div><span>${pc(p)}</span></div>`).join('');
+ const P=$('pal');P.innerHTML=`<div class="nota" style="margin:0">Más azul: la palabra pesó más a favor de «${CL[k]}».</div>`;const ws=t.split(/(\s+)/),sc=w=>{const x=r.por.get(norm(w).replace(/[^\p{L}\p{N}_]/gu,''));return x?x[k]:0},mx=Math.max(...ws.map(sc),1e-6);
+ for(const w of ws){if(!w.trim()){P.append(' ');continue}const s=sc(w)/mx;if(s>.15){const m=document.createElement('mark');m.textContent=w;m.style.background=`rgba(34,103,184,${s*.42})`;P.append(m)}else P.append(w)}}
+// ---------- inicio ----------
+if(typeof document!=='undefined'&&D){$('sub').textContent='Compara modelos que asignan el tipo de solicitud ciudadana en Flandes, Tolima. Cuando el modelo no está seguro, decide una persona.';
+$('mods').innerHTML=D.modelos.map((m,i)=>`<button data-i="${i}" ${m.runs.length?'':'disabled title="Pendiente de ejecutar"'}>${m.n}</button>`).join('');$('mods').onclick=e=>{const i=e.target.dataset.i;if(i!=null&&!e.target.disabled){st.m=+i;pinta()}};
+$('fa').innerHTML='<option value="">Todos</option>'+[...new Set(D.anio)].sort().map(a=>`<option>${a}</option>`).join('');$('fa').onchange=$('fl').onchange=pinta;$('rst').onclick=()=>{$('fa').value='';$('fl').selectedIndex=0;pinta()};
+$('u').oninput=e=>{st.u=e.target.value/100;curva();demo()};$('t').oninput=demo;$('ej').innerHTML=EJ.map((e,i)=>`<button data-i="${i}">${e[0]}</button>`).join('');$('ej').onclick=e=>{const i=e.target.dataset.i;if(i!=null){$('t').value=EJ[i][1];demo()}};$('t').value=EJ[2][1];
+document.addEventListener('mousemove',e=>{const g=e.target.closest&&e.target.closest('[data-t]'),T=$('tip');T.style.opacity=g?1:0;if(g){T.textContent=g.dataset.t;T.style.left=Math.min(e.clientX+14,innerWidth-290)+'px';T.style.top=e.clientY+16+'px'}});pinta()}
+</script></body></html>

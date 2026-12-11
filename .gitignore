@@ -1,0 +1,26 @@
+# Datos con textos de ciudadanos: no se publican (ver README)
+datos/
+PF_colab.zip
+anotacion/*.xlsx
+anotacion/clave_no_abrir.csv
+anotacion/resultado*
+
+# Voces, videos y renders
+video/**/assets/voz/
+video/**/renders/
+video/voz_clonada.py
+*.mp4
+*.wav
+*.mp3
+*.aiff
+
+# Entorno y temporales
+__pycache__/
+node_modules/
+.hyperframes/
+.ipynb_checkpoints/
+.DS_Store
+.venv/
+
+# Contiene dos textos reales de la base
+replica_t3/resultados/demo_casos.json

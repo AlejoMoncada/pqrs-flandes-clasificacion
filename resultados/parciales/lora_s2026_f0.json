@@ -1,0 +1,89 @@
+{
+ "modelo": "lora",
+ "semilla": 2026,
+ "pliegue": 0,
+ "huella": "360ccc3b9ebea552",
+ "dispositivo": "Tesla T4",
+ "mejor_epoca": 9,
+ "epocas": 12,
+ "segundos_entrenamiento": 345.2015449979999,
+ "n_entrenamiento": 919,
+ "n_validacion": 163,
+ "n_prueba": 271,
+ "parametros_entrenables": 891656,
+ "parametros_totales": 110748688,
+ "historia": [
+  {
+   "epoca": 1,
+   "perdida_entrenamiento": 1.775533873640544,
+   "perdida_validacion": 2.003249226342501,
+   "macro_f1_validacion": 0.21850728513199508
+  },
+  {
+   "epoca": 2,
+   "perdida_entrenamiento": 1.5343901937882192,
+   "perdida_validacion": 2.0039839097606618,
+   "macro_f1_validacion": 0.28581858947566235
+  },
+  {
+   "epoca": 3,
+   "perdida_entrenamiento": 1.0541835554730516,
+   "perdida_validacion": 2.1187483641644813,
+   "macro_f1_validacion": 0.43951767118330587
+  },
+  {
+   "epoca": 4,
+   "perdida_entrenamiento": 0.7743267782754036,
+   "perdida_validacion": 2.3456518698634787,
+   "macro_f1_validacion": 0.42399907054219244
+  },
+  {
+   "epoca": 5,
+   "perdida_entrenamiento": 0.4719628641732499,
+   "perdida_validacion": 2.4940689532523064,
+   "macro_f1_validacion": 0.45556454028152144
+  },
+  {
+   "epoca": 6,
+   "perdida_entrenamiento": 0.3628314151889741,
+   "perdida_validacion": 2.964859890596604,
+   "macro_f1_validacion": 0.34097160162276446
+  },
+  {
+   "epoca": 7,
+   "perdida_entrenamiento": 0.25342686735377346,
+   "perdida_validacion": 2.7787139149821907,
+   "macro_f1_validacion": 0.4509456675441227
+  },
+  {
+   "epoca": 8,
+   "perdida_entrenamiento": 0.20195479791153373,
+   "perdida_validacion": 3.0583975287913048,
+   "macro_f1_validacion": 0.47255696471776865
+  },
+  {
+   "epoca": 9,
+   "perdida_entrenamiento": 0.14363797832689815,
+   "perdida_validacion": 3.0282493035065783,
+   "macro_f1_validacion": 0.4925621746674379
+  },
+  {
+   "epoca": 10,
+   "perdida_entrenamiento": 0.11863037862767332,
+   "perdida_validacion": 3.146094969175645,
+   "macro_f1_validacion": 0.4360148623306518
+  },
+  {
+   "epoca": 11,
+   "perdida_entrenamiento": 0.08954307738533476,
+   "perdida_validacion": 3.2926731691960116,
+   "macro_f1_validacion": 0.4704960099446164
+  },
+  {
+   "epoca": 12,
+   "perdida_entrenamiento": 0.07909828338516679,
+   "perdida_validacion": 3.4832956852594377,
+   "macro_f1_validacion": 0.40249290757895767
+  }
+ ]
+}

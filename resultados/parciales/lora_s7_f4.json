@@ -1,0 +1,53 @@
+{
+ "modelo": "lora",
+ "semilla": 7,
+ "pliegue": 4,
+ "huella": "360ccc3b9ebea552",
+ "dispositivo": "Tesla T4",
+ "mejor_epoca": 3,
+ "epocas": 6,
+ "segundos_entrenamiento": 170.7079981070001,
+ "n_entrenamiento": 920,
+ "n_validacion": 163,
+ "n_prueba": 270,
+ "parametros_entrenables": 891656,
+ "parametros_totales": 110748688,
+ "historia": [
+  {
+   "epoca": 1,
+   "perdida_entrenamiento": 1.861957141109135,
+   "perdida_validacion": 1.674547297247245,
+   "macro_f1_validacion": 0.26185129322384226
+  },
+  {
+   "epoca": 2,
+   "perdida_entrenamiento": 1.5628961744515792,
+   "perdida_validacion": 1.7050564843389948,
+   "macro_f1_validacion": 0.26872053872053875
+  },
+  {
+   "epoca": 3,
+   "perdida_entrenamiento": 1.1916123685629472,
+   "perdida_validacion": 1.9188754831367862,
+   "macro_f1_validacion": 0.4218050036815281
+  },
+  {
+   "epoca": 4,
+   "perdida_entrenamiento": 0.8089496252329453,
+   "perdida_validacion": 2.1795168791970894,
+   "macro_f1_validacion": 0.3914135733033371
+  },
+  {
+   "epoca": 5,
+   "perdida_entrenamiento": 0.5455591022968292,
+   "perdida_validacion": 2.463153952598968,
+   "macro_f1_validacion": 0.3322656563281413
+  },
+  {
+   "epoca": 6,
+   "perdida_entrenamiento": 0.4051653028830238,
+   "perdida_validacion": 2.7623902739990434,
+   "macro_f1_validacion": 0.33025255282580124
+  }
+ ]
+}

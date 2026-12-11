@@ -1,0 +1,77 @@
+{
+ "modelo": "lora",
+ "semilla": 2026,
+ "pliegue": 4,
+ "huella": "360ccc3b9ebea552",
+ "dispositivo": "Tesla T4",
+ "mejor_epoca": 7,
+ "epocas": 10,
+ "segundos_entrenamiento": 284.5112086879999,
+ "n_entrenamiento": 920,
+ "n_validacion": 163,
+ "n_prueba": 270,
+ "parametros_entrenables": 891656,
+ "parametros_totales": 110748688,
+ "historia": [
+  {
+   "epoca": 1,
+   "perdida_entrenamiento": 1.825632419793502,
+   "perdida_validacion": 1.645214156271156,
+   "macro_f1_validacion": 0.28239316239316237
+  },
+  {
+   "epoca": 2,
+   "perdida_entrenamiento": 1.6458892145882482,
+   "perdida_validacion": 1.527676073538109,
+   "macro_f1_validacion": 0.30579487081950135
+  },
+  {
+   "epoca": 3,
+   "perdida_entrenamiento": 1.235493961106176,
+   "perdida_validacion": 1.8707929982390028,
+   "macro_f1_validacion": 0.3218890402822905
+  },
+  {
+   "epoca": 4,
+   "perdida_entrenamiento": 0.903560933082,
+   "perdida_validacion": 1.4256724693526415,
+   "macro_f1_validacion": 0.40328294158081396
+  },
+  {
+   "epoca": 5,
+   "perdida_entrenamiento": 0.6357497834641,
+   "perdida_validacion": 1.5370560519145762,
+   "macro_f1_validacion": 0.4136608208897366
+  },
+  {
+   "epoca": 6,
+   "perdida_entrenamiento": 0.42411276594452235,
+   "perdida_validacion": 1.656811145875129,
+   "macro_f1_validacion": 0.4351184110007639
+  },
+  {
+   "epoca": 7,
+   "perdida_entrenamiento": 0.2929392554189848,
+   "perdida_validacion": 1.89580116562508,
+   "macro_f1_validacion": 0.4987261552705653
+  },
+  {
+   "epoca": 8,
+   "perdida_entrenamiento": 0.23376180412976638,
+   "perdida_validacion": 2.1715833045551673,
+   "macro_f1_validacion": 0.4152231956612432
+  },
+  {
+   "epoca": 9,
+   "perdida_entrenamiento": 0.15744765860878904,
+   "perdida_validacion": 2.3324071158789548,
+   "macro_f1_validacion": 0.4353749924789607
+  },
+  {
+   "epoca": 10,
+   "perdida_entrenamiento": 0.12186463792686877,
+   "perdida_validacion": 2.599058295571174,
+   "macro_f1_validacion": 0.43723923389782576
+  }
+ ]
+}

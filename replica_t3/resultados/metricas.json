@@ -1,0 +1,512 @@
+{
+  "datos": {
+    "sha256": "1b5fd3f628c07f5b330b1fab23b5143c71c773c9b69269f493726bd7049fb38a",
+    "filas": 4643,
+    "pqrds": 1412,
+    "sin_duplicados": 1353,
+    "casos_por_clase": {
+      "Petición": 788,
+      "Solicitud de información": 282,
+      "Reclamo": 117,
+      "Queja": 114,
+      "Denuncia": 21,
+      "Sugerencia": 17,
+      "Agenda tu cita": 10,
+      "Solicitud de datos personales": 4
+    },
+    "clases_evaluables": [
+      "Petición",
+      "Solicitud de información",
+      "Reclamo",
+      "Queja",
+      "Denuncia"
+    ],
+    "clases_pequenas": [
+      "Sugerencia",
+      "Agenda tu cita",
+      "Solicitud de datos personales"
+    ]
+  },
+  "protocolo": {
+    "pliegues": 5,
+    "semilla": 42,
+    "bootstrap": 1000,
+    "casos_evaluados": 1353,
+    "casos_en_clases_evaluables": 1322,
+    "particiones": "../resultados/particiones.csv",
+    "particiones_sha256": "06ad69a90703234bc62713f3ac854a4e03817ad14fd28eeced9ea19e2a2a454b",
+    "regla_clases_pequenas": "Entran al entrenamiento y reciben predicción; no entran al promedio. Si se predicen como una de las cinco, cuentan como falso positivo."
+  },
+  "comprobacion_anteproyecto": [
+    {
+      "Concepto": "Filas del archivo",
+      "Anteproyecto": 4643,
+      "Medido": 4643,
+      "Coincide": "sí"
+    },
+    {
+      "Concepto": "Registros del canal PQRDS",
+      "Anteproyecto": 1412,
+      "Medido": 1412,
+      "Coincide": "sí"
+    },
+    {
+      "Concepto": "Sin descripciones duplicadas exactas",
+      "Anteproyecto": 1353,
+      "Medido": 1353,
+      "Coincide": "sí"
+    },
+    {
+      "Concepto": "Duplicados exactos eliminados",
+      "Anteproyecto": 59,
+      "Medido": 59,
+      "Coincide": "sí"
+    },
+    {
+      "Concepto": "Clases con al menos 20 casos",
+      "Anteproyecto": 5,
+      "Medido": 5,
+      "Coincide": "sí"
+    },
+    {
+      "Concepto": "Casos de Petición",
+      "Anteproyecto": 788,
+      "Medido": 788,
+      "Coincide": "sí"
+    },
+    {
+      "Concepto": "Casos abiertos",
+      "Anteproyecto": 952,
+      "Medido": 952,
+      "Coincide": "sí"
+    },
+    {
+      "Concepto": "Palabras del archivo completo",
+      "Anteproyecto": 187500,
+      "Medido": 187500,
+      "Coincide": "sí"
+    },
+    {
+      "Concepto": "Registros de chat y encuesta",
+      "Anteproyecto": 3250,
+      "Medido": 3231,
+      "Coincide": "NO"
+    },
+    {
+      "Concepto": "Sugerencias en chat y encuesta",
+      "Anteproyecto": 3231,
+      "Medido": 3231,
+      "Coincide": "sí"
+    }
+  ],
+  "auditoria_duplicados": {
+    "textos_identicos_con_varias_etiquetas": 6,
+    "registros_implicados": 18,
+    "sobre_corpus_sin_duplicados": [
+      {
+        "Criterio": "Idénticos sin tildes, mayúsculas ni puntuación",
+        "Pares": 16,
+        "Registros": 14,
+        "Pares que cruzan pliegues": 13,
+        "Registros que cruzan": 14,
+        "Con etiqueta distinta": 0,
+        "Etiqueta distinta y cruzan": 0
+      },
+      {
+        "Criterio": "Coseno ≥ 0,95",
+        "Pares": 25,
+        "Registros": 32,
+        "Pares que cruzan pliegues": 19,
+        "Registros que cruzan": 26,
+        "Con etiqueta distinta": 4,
+        "Etiqueta distinta y cruzan": 3
+      },
+      {
+        "Criterio": "Coseno ≥ 0,90 (umbral usado)",
+        "Pares": 41,
+        "Registros": 52,
+        "Pares que cruzan pliegues": 33,
+        "Registros que cruzan": 48,
+        "Con etiqueta distinta": 7,
+        "Etiqueta distinta y cruzan": 6
+      },
+      {
+        "Criterio": "Coseno ≥ 0,80",
+        "Pares": 66,
+        "Registros": 81,
+        "Pares que cruzan pliegues": 55,
+        "Registros que cruzan": 75,
+        "Con etiqueta distinta": 11,
+        "Etiqueta distinta y cruzan": 10
+      }
+    ]
+  },
+  "modelos": {
+    "B0": {
+      "macro_f1": 0.14722092480149462,
+      "macro_f1_ic95": [
+        0.14722092480149462,
+        0.14722092480149462
+      ],
+      "macro_precision": 0.11648189209164819,
+      "macro_recall": 0.2,
+      "exactitud_1353": 0.5824094604582409,
+      "macro_f1_por_pliegue": [
+        0.14731934731934732,
+        0.14731934731934732,
+        0.14731934731934732,
+        0.14707259953161594,
+        0.14707259953161594
+      ],
+      "por_clase": {
+        "Petición": {
+          "precision": 0.5824094604582409,
+          "recall": 1.0,
+          "f1": 0.7361046240074731,
+          "recall_ic95": [
+            1.0,
+            1.0
+          ],
+          "f1_ic95": [
+            0.7361046240074731,
+            0.7361046240074731
+          ],
+          "casos": 788
+        },
+        "Solicitud de información": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "recall_ic95": [
+            0.0,
+            0.0
+          ],
+          "f1_ic95": [
+            0.0,
+            0.0
+          ],
+          "casos": 282
+        },
+        "Reclamo": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "recall_ic95": [
+            0.0,
+            0.0
+          ],
+          "f1_ic95": [
+            0.0,
+            0.0
+          ],
+          "casos": 117
+        },
+        "Queja": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "recall_ic95": [
+            0.0,
+            0.0
+          ],
+          "f1_ic95": [
+            0.0,
+            0.0
+          ],
+          "casos": 114
+        },
+        "Denuncia": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "recall_ic95": [
+            0.0,
+            0.0
+          ],
+          "f1_ic95": [
+            0.0,
+            0.0
+          ],
+          "casos": 21
+        }
+      }
+    },
+    "B1": {
+      "macro_f1": 0.43246406149635186,
+      "macro_f1_ic95": [
+        0.38282304171746473,
+        0.48278408288646035
+      ],
+      "macro_precision": 0.4445698667512218,
+      "macro_recall": 0.4453263150593202,
+      "exactitud_1353": 0.5691056910569106,
+      "macro_f1_por_pliegue": [
+        0.3896316889632107,
+        0.3734701891719485,
+        0.49782938241673297,
+        0.38694615469491345,
+        0.5023116799023978
+      ],
+      "por_clase": {
+        "Petición": {
+          "precision": 0.7363770250368189,
+          "recall": 0.6345177664974619,
+          "f1": 0.6816632583503749,
+          "recall_ic95": [
+            0.6015228426395939,
+            0.6675444162436548
+          ],
+          "f1_ic95": [
+            0.6539961361663102,
+            0.7065168674966282
+          ],
+          "casos": 788
+        },
+        "Solicitud de información": {
+          "precision": 0.4883720930232558,
+          "recall": 0.5957446808510638,
+          "f1": 0.536741214057508,
+          "recall_ic95": [
+            0.5390070921985816,
+            0.6524822695035462
+          ],
+          "f1_ic95": [
+            0.4927042498662685,
+            0.5764423556895553
+          ],
+          "casos": 282
+        },
+        "Reclamo": {
+          "precision": 0.29931972789115646,
+          "recall": 0.37606837606837606,
+          "f1": 0.3333333333333333,
+          "recall_ic95": [
+            0.2905982905982906,
+            0.46153846153846156
+          ],
+          "f1_ic95": [
+            0.26470302128633555,
+            0.4
+          ],
+          "casos": 117
+        },
+        "Queja": {
+          "precision": 0.29878048780487804,
+          "recall": 0.4298245614035088,
+          "f1": 0.35251798561151076,
+          "recall_ic95": [
+            0.34210526315789475,
+            0.5177631578947367
+          ],
+          "f1_ic95": [
+            0.28266062807943065,
+            0.4155666267106183
+          ],
+          "casos": 114
+        },
+        "Denuncia": {
+          "precision": 0.4,
+          "recall": 0.19047619047619047,
+          "f1": 0.25806451612903225,
+          "recall_ic95": [
+            0.047619047619047616,
+            0.38095238095238093
+          ],
+          "f1_ic95": [
+            0.0689080459770115,
+            0.4666666666666667
+          ],
+          "casos": 21
+        }
+      }
+    }
+  },
+  "clases_pequenas_b1": {
+    "Sugerencia": {
+      "casos": 17,
+      "aciertos": 3,
+      "predichas": 4
+    },
+    "Agenda tu cita": {
+      "casos": 10,
+      "aciertos": 2,
+      "predichas": 5
+    },
+    "Solicitud de datos personales": {
+      "casos": 4,
+      "aciertos": 0,
+      "predichas": 0
+    }
+  },
+  "diferencia_b1_b0": 0.28524313669485724,
+  "errores_b1": {
+    "total_1353": 583,
+    "entre_peticion_y_solicitud_informacion": 238
+  },
+  "matriz_confusion": {
+    "B0": {
+      "filas_reales": [
+        "Petición",
+        "Solicitud de información",
+        "Reclamo",
+        "Queja",
+        "Denuncia",
+        "Otras (<20)"
+      ],
+      "columnas_predichas": [
+        "Petición",
+        "Solicitud de información",
+        "Reclamo",
+        "Queja",
+        "Denuncia",
+        "Otras (<20)"
+      ],
+      "valores": [
+        [
+          788,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          282,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          117,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          114,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          21,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          31,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "B1": {
+      "filas_reales": [
+        "Petición",
+        "Solicitud de información",
+        "Reclamo",
+        "Queja",
+        "Denuncia",
+        "Otras (<20)"
+      ],
+      "columnas_predichas": [
+        "Petición",
+        "Solicitud de información",
+        "Reclamo",
+        "Queja",
+        "Denuncia",
+        "Otras (<20)"
+      ],
+      "valores": [
+        [
+          500,
+          147,
+          71,
+          67,
+          1,
+          2
+        ],
+        [
+          91,
+          168,
+          10,
+          12,
+          1,
+          0
+        ],
+        [
+          38,
+          7,
+          44,
+          26,
+          1,
+          1
+        ],
+        [
+          31,
+          13,
+          19,
+          49,
+          2,
+          0
+        ],
+        [
+          10,
+          1,
+          0,
+          5,
+          4,
+          1
+        ],
+        [
+          9,
+          8,
+          3,
+          5,
+          1,
+          5
+        ]
+      ]
+    }
+  },
+  "sensibilidad_b1": {
+    "principal": {
+      "descripcion": "Entrena con 8 clases, evalúa 1.353",
+      "casos": 1353,
+      "macro_f1": 0.43246406149635186
+    },
+    "entrena_5_evalua_1353": {
+      "descripcion": "Entrena con 5 clases, evalúa 1.353",
+      "casos": 1353,
+      "macro_f1": 0.40452831141159445
+    },
+    "entrena_5_evalua_1322": {
+      "descripcion": "Entrena con 5 clases, evalúa solo esas 5",
+      "casos": 1322,
+      "macro_f1": 0.41171547494240845
+    },
+    "sin_casi_duplicados": {
+      "descripcion": "Principal, sin casi duplicados de la prueba en el entrenamiento",
+      "casos": 1353,
+      "macro_f1": 0.42971099367015186
+    }
+  },
+  "versiones": {
+    "python": "3.14.7",
+    "scikit-learn": "1.10.0",
+    "pandas": "3.1.1",
+    "numpy": "2.5.4"
+  }
+}

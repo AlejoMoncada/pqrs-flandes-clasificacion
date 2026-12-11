@@ -1,0 +1,272 @@
+id,tipo,pliegue,semilla,pred,confianza
+373049907102,Petición,2,42,Solicitud de información,0.5214
+372991145902,Petición,2,42,Petición,0.6816
+372894647802,Petición,2,42,Petición,0.768
+372886307702,Petición,2,42,Petición,0.5429
+372877778307,Agenda tu cita,2,42,Petición,0.4828
+362847914402,Petición,2,42,Solicitud de información,0.6179
+362808505601,Solicitud de información,2,42,Solicitud de información,0.7995
+362714848402,Petición,2,42,Petición,0.4797
+362673149502,Petición,2,42,Petición,0.7625
+362553256002,Petición,2,42,Queja,0.4586
+342469609204,Reclamo,2,42,Reclamo,0.8658
+342287799804,Reclamo,2,42,Denuncia,0.6242
+332227075902,Petición,2,42,Solicitud de información,0.499
+331884935502,Petición,2,42,Solicitud de información,0.5746
+332137920903,Queja,2,42,Queja,0.3039
+332091026907,Agenda tu cita,2,42,Solicitud de información,0.3008
+332077200108,Solicitud de datos personales,2,42,Solicitud de información,0.7491
+332018205902,Petición,2,42,Petición,0.6314
+331982756302,Petición,2,42,Solicitud de información,0.4711
+331975216302,Petición,2,42,Petición,0.4735
+331933155402,Petición,2,42,Petición,0.592
+331918468102,Petición,2,42,Petición,0.706
+331866127202,Petición,2,42,Petición,0.565
+321821202102,Petición,2,42,Solicitud de información,0.6558
+321813770602,Petición,2,42,Solicitud de información,0.8299
+321799393902,Petición,2,42,Petición,0.4861
+321594373202,Petición,2,42,Solicitud de información,0.4211
+321583848102,Petición,2,42,Reclamo,0.4117
+321479634902,Petición,2,42,Petición,0.5371
+321434626102,Petición,2,42,Petición,0.4715
+321376782102,Petición,2,42,Petición,0.7472
+321348975004,Reclamo,2,42,Agenda tu cita,0.9554
+321303334702,Petición,2,42,Agenda tu cita,0.6122
+311299645101,Solicitud de información,2,42,Solicitud de información,0.8039
+311033821302,Petición,2,42,Petición,0.4757
+311118142701,Solicitud de información,2,42,Petición,0.9356
+311095667001,Solicitud de información,2,42,Solicitud de información,0.7401
+311042659102,Petición,2,42,Solicitud de información,0.5815
+310908943602,Petición,2,42,Petición,0.59
+310894216103,Queja,2,42,Reclamo,0.3902
+300853355802,Petición,2,42,Petición,0.7613
+300838657302,Petición,2,42,Reclamo,0.4426
+300778569302,Petición,2,42,Petición,0.6145
+300716447603,Queja,2,42,Petición,0.5107
+290656894702,Petición,2,42,Petición,0.6566
+290627624902,Petición,2,42,Reclamo,0.6465
+290612088603,Queja,2,42,Denuncia,0.5755
+290576481002,Petición,2,42,Petición,0.8259
+290524565802,Petición,2,42,Petición,0.6701
+290511503702,Petición,2,42,Queja,0.4808
+290471340302,Petición,2,42,Petición,0.7158
+290375090602,Petición,2,42,Petición,0.8392
+280193498502,Petición,2,42,Petición,0.7048
+270189259103,Queja,2,42,Petición,0.46
+270167171102,Petición,2,42,Petición,0.5574
+270092355402,Petición,2,42,Solicitud de información,0.6954
+270061836702,Petición,2,42,Petición,0.6243
+270041437702,Petición,2,42,Petición,0.638
+269998792802,Petición,2,42,Petición,0.6114
+259923073801,Solicitud de información,2,42,Solicitud de información,0.5434
+259881193702,Petición,2,42,Solicitud de información,0.7855
+258731842701,Solicitud de información,2,42,Solicitud de información,0.6749
+258504570104,Reclamo,2,42,Reclamo,0.4392
+258278217702,Petición,2,42,Petición,0.7577
+257554181202,Petición,2,42,Solicitud de información,0.6819
+257267709802,Petición,2,42,Petición,0.8201
+245561738204,Reclamo,2,42,Reclamo,0.6146
+245104806204,Reclamo,2,42,Petición,0.7361
+244955065801,Solicitud de información,2,42,Solicitud de información,0.7947
+244945494502,Petición,2,42,Solicitud de información,0.626
+244659885002,Petición,2,42,Petición,0.5917
+244431818602,Petición,2,42,Petición,0.5396
+244107577202,Petición,2,42,Petición,0.6539
+243802269102,Petición,2,42,Petición,0.503
+233254906604,Reclamo,2,42,Reclamo,0.5262
+233202441704,Reclamo,2,42,Reclamo,0.5065
+233095914802,Petición,2,42,Solicitud de información,0.5029
+232869420202,Petición,2,42,Petición,0.6478
+222111065304,Reclamo,2,42,Reclamo,0.8652
+221677197902,Petición,2,42,Petición,0.483
+221953344002,Petición,2,42,Petición,0.5908
+221517650101,Solicitud de información,2,42,Petición,0.4912
+221345792002,Petición,2,42,Solicitud de información,0.565
+220778781102,Petición,2,42,Petición,0.3989
+210556496002,Petición,2,42,Reclamo,0.5869
+210185930302,Petición,2,42,Petición,0.6702
+189713167202,Petición,2,42,Petición,0.5684
+189106537302,Petición,2,42,Petición,0.3391
+178368061202,Petición,2,42,Petición,0.788
+178327436002,Petición,2,42,Petición,0.505
+178226007401,Solicitud de información,2,42,Solicitud de información,0.6073
+167402922402,Petición,2,42,Petición,0.7862
+167177587201,Solicitud de información,2,42,Petición,0.4423
+166935756801,Solicitud de información,2,42,Petición,0.4602
+166619987501,Solicitud de información,2,42,Solicitud de información,0.4068
+166592258005,Denuncia,2,42,Denuncia,0.741
+166532300301,Solicitud de información,2,42,Petición,0.7612
+166348999701,Solicitud de información,2,42,Solicitud de información,0.5079
+166328123002,Petición,2,42,Petición,0.5069
+166289848902,Petición,2,42,Petición,0.5488
+166242424702,Petición,2,42,Petición,0.5747
+166228705202,Petición,2,42,Solicitud de información,0.4796
+166151028602,Petición,2,42,Petición,0.6962
+166136891802,Petición,2,42,Petición,0.709
+165979047405,Denuncia,2,42,Reclamo,0.7526
+155642930705,Denuncia,2,42,Petición,0.375
+155596126702,Petición,2,42,Solicitud de información,0.57
+155437532003,Queja,2,42,Petición,0.687
+144788007402,Petición,2,42,Petición,0.8832
+144104678102,Petición,2,42,Reclamo,0.5146
+143714782902,Petición,2,42,Petición,0.7683
+143612801302,Petición,2,42,Petición,0.6588
+143357223403,Queja,2,42,Denuncia,0.4067
+143346260101,Solicitud de información,2,42,Petición,0.5356
+142907366804,Reclamo,2,42,Solicitud de información,0.6176
+142712078501,Solicitud de información,2,42,Solicitud de información,0.787
+132325248003,Queja,2,42,Reclamo,0.4402
+131808498404,Reclamo,2,42,Petición,0.3761
+131229457702,Petición,2,42,Petición,0.3993
+130852098601,Solicitud de información,2,42,Solicitud de información,0.686
+130727419802,Petición,2,42,Petición,0.5336
+130237813401,Solicitud de información,2,42,Reclamo,0.5862
+130172110002,Petición,2,42,Petición,0.3796
+130119166102,Petición,2,42,Solicitud de información,0.8528
+129962161101,Solicitud de información,2,42,Petición,0.5383
+129623733602,Petición,2,42,Petición,0.8031
+129393136602,Petición,2,42,Solicitud de información,0.8221
+129312664504,Reclamo,2,42,Solicitud de información,0.4809
+128777691601,Solicitud de información,2,42,Petición,0.6728
+128098554701,Solicitud de información,2,42,Petición,0.499
+127827729203,Queja,2,42,Queja,0.5682
+127576312306,Sugerencia,2,42,Denuncia,0.6383
+127122937401,Solicitud de información,2,42,Solicitud de información,0.6237
+127075907702,Petición,2,42,Sugerencia,0.4114
+127044567802,Petición,2,42,Petición,0.7247
+126952480602,Petición,2,42,Petición,0.6487
+126559334702,Petición,2,42,Reclamo,0.6084
+126131136702,Petición,2,42,Petición,0.6729
+125941189103,Queja,2,42,Denuncia,0.7958
+125641457502,Petición,2,42,Petición,0.5169
+125037933302,Petición,2,42,Petición,0.5107
+124442752002,Petición,2,42,Solicitud de información,0.4985
+124333122802,Petición,2,42,Petición,0.665
+124281330601,Solicitud de información,2,42,Petición,0.5393
+123992061202,Petición,2,42,Solicitud de información,0.4592
+123799225304,Reclamo,2,42,Petición,0.6494
+123142434803,Queja,2,42,Petición,0.6405
+123032134006,Sugerencia,2,42,Petición,0.5043
+122915931202,Petición,2,42,Petición,0.5778
+122833902701,Solicitud de información,2,42,Solicitud de información,0.5147
+122489338903,Queja,2,42,Reclamo,0.3767
+121976376002,Petición,2,42,Petición,0.4363
+121653930701,Solicitud de información,2,42,Petición,0.3649
+121537432703,Queja,2,42,Petición,0.6032
+120951669802,Petición,2,42,Petición,0.7799
+120793471202,Petición,2,42,Petición,0.4025
+120075748002,Petición,2,42,Petición,0.6574
+119266337304,Reclamo,2,42,Queja,0.5222
+119122575002,Petición,2,42,Petición,0.5948
+118577526202,Petición,2,42,Queja,0.2973
+118374338602,Petición,2,42,Petición,0.848
+116172325001,Solicitud de información,2,42,Sugerencia,0.583
+115815781202,Petición,2,42,Denuncia,0.7883
+115719323305,Denuncia,2,42,Denuncia,0.9009
+115499946702,Petición,2,42,Petición,0.5789
+115429933701,Solicitud de información,2,42,Solicitud de información,0.4883
+104914136501,Solicitud de información,2,42,Petición,0.6521
+104503502602,Petición,2,42,Solicitud de información,0.887
+104408219502,Petición,2,42,Petición,0.5386
+104186952801,Solicitud de información,2,42,Petición,0.5887
+104131675503,Queja,2,42,Reclamo,0.442
+103815427002,Petición,2,42,Petición,0.7434
+103788027202,Petición,2,42,Petición,0.8578
+102681337601,Solicitud de información,2,42,Solicitud de información,0.4589
+92607287801,Solicitud de información,2,42,Petición,0.5416
+92312973201,Solicitud de información,2,42,Solicitud de información,0.5073
+92255258301,Solicitud de información,2,42,Solicitud de información,0.5711
+92239357901,Solicitud de información,2,42,Agenda tu cita,0.296
+92084634102,Petición,2,42,Petición,0.7934
+92074981702,Petición,2,42,Petición,0.5803
+92021257102,Petición,2,42,Petición,0.628
+92002742006,Sugerencia,2,42,Petición,0.6119
+91971539901,Solicitud de información,2,42,Petición,0.5179
+91957454201,Solicitud de información,2,42,Petición,0.5166
+91637870701,Solicitud de información,2,42,Solicitud de información,0.8952
+91858884902,Petición,2,42,Petición,0.7462
+91838236901,Solicitud de información,2,42,Solicitud de información,0.5759
+91693247202,Petición,2,42,Solicitud de información,0.4565
+91679456501,Solicitud de información,2,42,Solicitud de información,0.5596
+91467608302,Petición,2,42,Solicitud de información,0.7304
+91422554502,Petición,2,42,Petición,0.7558
+91299208702,Petición,2,42,Solicitud de información,0.5628
+91252787502,Petición,2,42,Solicitud de información,0.7521
+91197673202,Petición,2,42,Petición,0.5925
+91173249202,Petición,2,42,Petición,0.7823
+91139418801,Solicitud de información,2,42,Solicitud de información,0.8611
+91103696502,Petición,2,42,Petición,0.5847
+90984772901,Solicitud de información,2,42,Solicitud de información,0.8878
+90939060002,Petición,2,42,Petición,0.831
+90876973901,Solicitud de información,2,42,Solicitud de información,0.9242
+90848789702,Petición,2,42,Petición,0.5623
+90838238403,Queja,2,42,Petición,0.6086
+90825259804,Reclamo,2,42,Solicitud de información,0.7865
+90753646302,Petición,2,42,Petición,0.7273
+90649411302,Petición,2,42,Petición,0.6278
+90625732102,Petición,2,42,Reclamo,0.8981
+90603306101,Solicitud de información,2,42,Petición,0.6374
+90587596002,Petición,2,42,Denuncia,0.5698
+90538063402,Petición,2,42,Petición,0.7017
+90515733402,Petición,2,42,Solicitud de información,0.554
+90498756901,Solicitud de información,2,42,Petición,0.4374
+90454337303,Queja,2,42,Petición,0.3228
+90421782502,Petición,2,42,Petición,0.6846
+81713524702,Petición,2,42,Reclamo,0.4185
+81685423203,Queja,2,42,Denuncia,0.3985
+81482406501,Solicitud de información,2,42,Petición,0.7139
+81348356402,Petición,2,42,Petición,0.6372
+81329028603,Queja,2,42,Denuncia,0.27
+81276591602,Petición,2,42,Reclamo,0.6508
+81266503202,Petición,2,42,Solicitud de información,0.865
+81159292901,Solicitud de información,2,42,Solicitud de información,0.887
+81098885901,Solicitud de información,2,42,Solicitud de información,0.8053
+81067948602,Petición,2,42,Solicitud de información,0.5431
+81002187701,Solicitud de información,2,42,Petición,0.6796
+80922292703,Queja,2,42,Denuncia,0.6508
+80878632702,Petición,2,42,Solicitud de información,0.6106
+80832616602,Petición,2,42,Petición,0.4657
+80805532002,Petición,2,42,Denuncia,0.3806
+80755617502,Petición,2,42,Petición,0.513
+80732458703,Queja,2,42,Denuncia,0.6497
+71458020404,Reclamo,2,42,Reclamo,0.5599
+80554173602,Petición,2,42,Reclamo,0.4308
+80533376603,Queja,2,42,Petición,0.3761
+80493783902,Petición,2,42,Petición,0.7532
+80456694401,Solicitud de información,2,42,Solicitud de información,0.9161
+71547797804,Reclamo,2,42,Queja,0.2946
+70727240502,Petición,2,42,Petición,0.56
+80437573602,Petición,2,42,Petición,0.54
+71532375304,Reclamo,2,42,Reclamo,0.6013
+71528653301,Solicitud de información,2,42,Petición,0.5728
+71447845802,Petición,2,42,Solicitud de información,0.4938
+71315551902,Petición,2,42,Reclamo,0.6388
+71275109803,Queja,2,42,Reclamo,0.7426
+71256937004,Reclamo,2,42,Reclamo,0.4799
+71138040902,Petición,2,42,Denuncia,0.5505
+71104731002,Petición,2,42,Petición,0.6407
+71091346804,Reclamo,2,42,Reclamo,0.3828
+71087664602,Petición,2,42,Petición,0.4869
+70998006701,Solicitud de información,2,42,Petición,0.5815
+70969092802,Petición,2,42,Petición,0.5983
+70896492902,Petición,2,42,Petición,0.3729
+70819535002,Petición,2,42,Petición,0.4253
+70802797904,Reclamo,2,42,Reclamo,0.5375
+70602057603,Queja,2,42,Solicitud de información,0.4573
+70594042601,Solicitud de información,2,42,Reclamo,0.3652
+70486922404,Reclamo,2,42,Reclamo,0.4189
+60449288906,Sugerencia,2,42,Solicitud de información,0.4301
+60369188002,Petición,2,42,Petición,0.3927
+50365752301,Solicitud de información,2,42,Solicitud de información,0.602
+503202,Petición,2,42,Petición,0.6939
+403101,Solicitud de información,2,42,Solicitud de información,0.741
+402902,Petición,2,42,Petición,0.4828
+402804,Reclamo,2,42,Petición,0.4472
+402601,Solicitud de información,2,42,Petición,0.7659
+303402,Petición,2,42,Reclamo,0.6198
+302702,Petición,2,42,Petición,0.7593
+102502,Petición,2,42,Reclamo,0.4928
+102202,Petición,2,42,Reclamo,0.7214
+102002,Petición,2,42,Petición,0.6668
+1201,Solicitud de información,2,42,Petición,0.6157
+602,Petición,2,42,Petición,0.8716

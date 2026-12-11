@@ -1,0 +1,18 @@
+<g transform="translate(-1700 0)"><g id="persona">
+      <path d="M1340 -250q10 -120 130 -150l150 -42h160l150 42q120 30 130 150v70h-720z" fill="#2f5d62" class="t"/>
+      <path d="M1891 -381l-34 160 M1906 -386l-34 143 M1921 -381l-34 149 M1936 -381l-34 142 M1952 -387l-34 148 M1963 -385l-34 152 M1982 -388l-34 143 M1997 -384l-34 146 M2012 -389l-34 150 M2024 -387l-34 141 M2042 -381l-34 154" class="h"/>
+      <path d="M1622 -520v84q78 74 156 0v-84z" fill="#c98a63" class="t"/><path d="M1622 -440l78 92l78 -92" fill="#f6ecd9" class="t"/>
+      <g id="cabeza">
+        <circle cx="1760" cy="-960" r="86" fill="#14213d"/>
+        <path d="M1510 -650q-40 -250 190 -262q232 10 190 262q-20 60 -50 80h-280q-36 -24 -50 -80z" fill="#14213d"/>
+        <path d="M1548 -742q0 -92 152 -92t152 92v96q-8 136 -152 170q-144 -34 -152 -170z" fill="#c98a63" class="t"/>
+        <path d="M1542 -724q30 -116 182 -120q110 4 134 110q-70 -14 -124 -66q-60 62 -192 76z" fill="#14213d"/>
+        <path d="M1548 -700q-34 -6 -32 30t36 34M1852 -700q34 -6 32 30t-36 34" fill="#c98a63" class="t"/>
+        <circle cx="1524" cy="-618" r="13" fill="#e4572e"/><circle cx="1876" cy="-618" r="13" fill="#e4572e"/>
+        <path d="M1806 -691l-22 123 M1822 -689l-22 124 M1833 -687l-22 120 M1846 -690l-22 121" class="h"/>
+        <g id="ojosP"><ellipse cx="1632" cy="-672" rx="34" ry="24" fill="#f6ecd9"/><ellipse cx="1768" cy="-672" rx="34" ry="24" fill="#f6ecd9"/><g id="pupP"><circle cx="1632" cy="-672" r="15" fill="#14213d"/><circle cx="1768" cy="-672" r="15" fill="#14213d"/></g></g>
+        <circle cx="1632" cy="-670" r="56" fill="none" class="t"/><circle cx="1768" cy="-670" r="56" fill="none" class="t"/><path d="M1688 -676q12 -12 24 0" class="t" fill="none"/>
+        <path id="cejasP" d="M1582 -744q44 -24 88 -4M1730 -748q44 -20 88 4" class="t" style="stroke-width:13" fill="none"/>
+        <path d="M1704 -650q22 48 -14 54" class="f"/><path d="M1660 -548q42 14 78 -6" class="t" fill="none"/>
+      </g>
+    </g></g>

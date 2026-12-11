@@ -1,0 +1,11 @@
+{
+ "huella": "a240b9c45bbe8a45",
+ "pliegue": 1,
+ "n_prueba": 271,
+ "segundos": 199.73946991999992,
+ "tokens_instruccion_mediana": 1785.0,
+ "dispositivo": "NVIDIA L4",
+ "precision_computo": "torch.float16",
+ "prefijo_respuesta": "",
+ "memoria_gpu_max_gb": 6.2
+}

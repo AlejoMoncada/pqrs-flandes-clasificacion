@@ -1,0 +1,94 @@
+{
+ "alcance": "Cinco tipos evaluables; BETO y LoRA con la semilla 42; Ministral 3 es exploratorio",
+ "cartas": 1322,
+ "modelos": [
+  "TF-IDF",
+  "BETO",
+  "LoRA",
+  "Qwen 2.5",
+  "Gemma 4",
+  "Ministral 3"
+ ],
+ "macro_f1": {
+  "TF-IDF": 0.432464,
+  "BETO": 0.43586,
+  "LoRA": 0.401617,
+  "Qwen 2.5": 0.347914,
+  "Gemma 4": 0.451144,
+  "Ministral 3": 0.447475
+ },
+ "resumen": {
+  "TF-IDF": {
+   "peticiones_acertadas": 500,
+   "peticiones_llamadas_solicitud": 147,
+   "denuncias_encontradas": 4,
+   "peticiones": 788,
+   "denuncias": 21
+  },
+  "BETO": {
+   "peticiones_acertadas": 467,
+   "peticiones_llamadas_solicitud": 186,
+   "denuncias_encontradas": 6,
+   "peticiones": 788,
+   "denuncias": 21
+  },
+  "LoRA": {
+   "peticiones_acertadas": 428,
+   "peticiones_llamadas_solicitud": 166,
+   "denuncias_encontradas": 8,
+   "peticiones": 788,
+   "denuncias": 21
+  },
+  "Qwen 2.5": {
+   "peticiones_acertadas": 330,
+   "peticiones_llamadas_solicitud": 279,
+   "denuncias_encontradas": 10,
+   "peticiones": 788,
+   "denuncias": 21
+  },
+  "Gemma 4": {
+   "peticiones_acertadas": 341,
+   "peticiones_llamadas_solicitud": 332,
+   "denuncias_encontradas": 15,
+   "peticiones": 788,
+   "denuncias": 21
+  },
+  "Ministral 3": {
+   "peticiones_acertadas": 404,
+   "peticiones_llamadas_solicitud": 201,
+   "denuncias_encontradas": 13,
+   "peticiones": 788,
+   "denuncias": 21
+  }
+ },
+ "error_mas_frecuente": {
+  "TF-IDF": "Petición → Solicitud de información (147)",
+  "BETO": "Petición → Solicitud de información (186)",
+  "LoRA": "Petición → Solicitud de información (166)",
+  "Qwen 2.5": "Petición → Solicitud de información (279)",
+  "Gemma 4": "Petición → Solicitud de información (332)",
+  "Ministral 3": "Petición → Solicitud de información (201)"
+ },
+ "tfidf_vs_gemma": {
+  "solo_tfidf": 311,
+  "solo_gemma": 215,
+  "ambos": 454,
+  "ninguno": 342,
+  "alguno_acierta": 0.7413
+ },
+ "ninguno_acierta": 167,
+ "todos_aciertan": 200,
+ "misma_respuesta_equivocada": 59,
+ "pares_misma_respuesta": {
+  "Petición → Solicitud de información": 36,
+  "Solicitud de información → Petición": 8,
+  "Petición → Reclamo": 4,
+  "Reclamo → Queja": 3,
+  "Reclamo → Petición": 2,
+  "Queja → Reclamo": 2,
+  "Reclamo → Solicitud de información": 1,
+  "Solicitud de información → Reclamo": 1,
+  "Queja → Petición": 1,
+  "Petición → Queja": 1
+ }
+}
