@@ -11,6 +11,7 @@ Comparamos varios modelos para clasificar el tipo de una solicitud ciudadana (pe
 |---|---|
 | Todas las cifras del proyecto, ya verificadas | [`HOJA_DE_CIFRAS.md`](HOJA_DE_CIFRAS.md) |
 | Qué pide la entrega y qué falta | [`REQUISITOS_ENTREGA.md`](REQUISITOS_ENTREGA.md) |
+| La versión base del informe, para editarla | [`informe/INFORME_BASE.docx`](informe/INFORME_BASE.docx) (3 páginas; lo que falta está marcado «Por completar») |
 | El texto que le toca a cada persona en el video | [`video/guia_grabacion.html`](video/guia_grabacion.html) (descárgalo y ábrelo en el navegador; trae teleprompter) |
 | El guion completo del video | [`video/guion.md`](video/guion.md) |
 | Las reglas de los gráficos | [`GUIA_GRAFICOS.md`](GUIA_GRAFICOS.md) |
@@ -37,6 +38,7 @@ Para el informe, el más útil es el **07** junto con la hoja de cifras.
 - `figuras/`: gráficos. Los que terminan en letra (`01a`, `02a`, `03a`, `04a`, `05a`, `05b`, `05c`) son la versión nueva, con el estilo del video: usen esos en el informe. Hay PNG y SVG.
 - `dashboard/`: tablero en HTML con los resultados.
 - `presentacion/`: `PQRS_Flandes_presentacion.pptx`, 12 láminas con el estilo del video y las cifras actuales. Se genera con `construir_presentacion.py`. En `anterior/` queda la del avance (desactualizada).
+- `informe/`: versión base del informe técnico en Word y el código que la genera con las cifras de `resultados/`.
 - `video/`: guion, guía de grabación y el código de las escenas.
 - `anotacion/`: código del ejercicio de anotación a ciegas.
 - `replica_t3/`: réplica independiente de la primera fase.
