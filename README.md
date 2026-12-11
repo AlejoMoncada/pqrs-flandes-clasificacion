@@ -36,7 +36,7 @@ Para el informe, el más útil es el **07** junto con la hoja de cifras.
 - `resultados/`: métricas y predicciones de cada modelo. De aquí sale cualquier cifra.
 - `figuras/`: gráficos. Los que terminan en letra (`01a`, `02a`, `03a`, `04a`, `05a`, `05b`, `05c`) son la versión nueva, con el estilo del video: usen esos en el informe. Hay PNG y SVG.
 - `dashboard/`: tablero en HTML con los resultados.
-- `presentacion/`: presentación del avance. **Está desactualizada** (una sola semilla); se va a rehacer.
+- `presentacion/`: `PQRS_Flandes_presentacion.pptx`, 12 láminas con el estilo del video y las cifras actuales. Se genera con `construir_presentacion.py`. En `anterior/` queda la del avance (desactualizada).
 - `video/`: guion, guía de grabación y el código de las escenas.
 - `anotacion/`: código del ejercicio de anotación a ciegas.
 - `replica_t3/`: réplica independiente de la primera fase.
