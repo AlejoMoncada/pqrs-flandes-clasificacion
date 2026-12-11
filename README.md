@@ -34,7 +34,7 @@ Para el informe, el más útil es el **07** junto con la hoja de cifras.
 ## Carpetas
 
 - `resultados/`: métricas y predicciones de cada modelo. De aquí sale cualquier cifra.
-- `figuras/`: gráficos. Las `05a`, `05b` y `05c` son la versión nueva, en revisión.
+- `figuras/`: gráficos. Los que terminan en letra (`01a`, `02a`, `03a`, `04a`, `05a`, `05b`, `05c`) son la versión nueva, con el estilo del video: usen esos en el informe. Hay PNG y SVG.
 - `dashboard/`: tablero en HTML con los resultados.
 - `presentacion/`: presentación del avance. **Está desactualizada** (una sola semilla); se va a rehacer.
 - `video/`: guion, guía de grabación y el código de las escenas.
@@ -53,6 +53,7 @@ Los notebooks 01 y 07 corren en un computador normal. Los 02, 03, 04 y 06 necesi
 Los gráficos nuevos se generan con:
 
 ```bash
-uv run --with altair --with vl-convert-python python graficos_errores.py
+uv run --with altair --with vl-convert-python python graficos_resultados.py   # figuras 01a a 04a
+uv run --with altair --with vl-convert-python python graficos_errores.py      # figuras 05a a 05c
 python hoja_de_cifras.py
 ```
