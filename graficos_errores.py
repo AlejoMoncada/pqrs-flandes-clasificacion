@@ -62,20 +62,27 @@ for m in (A, B):
         for r in COLS:
             n = int(((y == c) & (resp == r)).sum()); celdas.append(dict(modelo=m, real=fila(c), respuesta=parte[r], n=n, pct=n / N[c], foco=(c, r) == (PET, SOL)))
     assert all(sum(x['n'] for x in celdas if x['modelo'] == m and x['real'] == fila(c)) == N[c] for c in EVAL)      # cada fila suma el total real del tipo
-celdas = pd.DataFrame(celdas); assert contraste(TINTA, CONTEXTO) >= 4.5                                             # el tono más oscuro sigue dejando leer la cifra
+celdas = pd.DataFrame(celdas)
+# Cinco escalones en vez de un degradado continuo: se distingue a simple vista qué celda pesa más, y la cifra se lee en todos
+CORTES = [.05, .20, .40, .60]; TONOS = ['#F4F6F8', '#D5DFE5', CONTEXTO, '#2F5D7C', TINTA]; LETRA = [TINTA, TINTA, TINTA, BLANCO, BLANCO]
+ROTULOS = ['menos del 5 %', '5 a 20 %', '20 a 40 %', '40 a 60 %', '60 % o más']
+assert all(contraste(l, t) >= 4.5 for l, t in zip(LETRA, TONOS))
+celdas['escalon'] = pd.cut(celdas.pct, [-1] + CORTES + [2], labels=ROTULOS, right=False).astype(str)
 ejer = alt.Y('real:N', sort=orden, title=None, axis=alt.Axis(labelFontSize=16)); ejec = alt.X('respuesta:N', sort=[parte[c] for c in COLS], title='Respuesta del modelo',
                                                                                                     axis=alt.Axis(orient='top', labelAngle=0, labelExpr="split(datum.label, '|')", labelFontSize=15, labelBaseline='line-bottom', labelLineHeight=18, labelPadding=30, titlePadding=12))
 def matriz(m, con_filas):
     d = celdas[celdas.modelo == m]; yy = ejer if con_filas else alt.Y('real:N', sort=orden, title=None, axis=None)
-    calor = alt.Chart(d).mark_rect(stroke=BLANCO, strokeWidth=3).encode(x=ejec, y=yy, color=alt.Color('pct:Q', scale=alt.Scale(domain=[0, 1], range=[BLANCO, CONTEXTO], interpolate='rgb'), legend=None))
+    calor = alt.Chart(d).mark_rect(stroke=BLANCO, strokeWidth=3).encode(x=ejec, y=yy, color=alt.Color('escalon:N', scale=alt.Scale(domain=ROTULOS, range=TONOS),
+        legend=None if not con_filas else alt.Legend(title='Parte de su fila:', titleLimit=400, orient='bottom', direction='horizontal', symbolType='square', symbolSize=420, symbolStrokeWidth=0, labelFontSize=15, titleFontSize=15,
+                          labelColor=TINTA, titleColor=SECUNDARIO, titleFontWeight='normal', columnPadding=22, offset=26, titleOrient='left', titlePadding=18)))
     marco = alt.Chart(d[d.foco]).mark_rect(fillOpacity=0, stroke=FOCO, strokeWidth=5).encode(x=ejec, y=yy)
-    num = alt.Chart(d).mark_text(fontSize=18).encode(x=ejec, y=yy, text='n:Q')
-    return (calor + marco + num).properties(width=alt.Step(96), height=alt.Step(56), title=alt.TitleParams(m, anchor='middle', fontSize=18, color=TINTA, font=FUENTE, fontWeight='bold', dy=-6))
+    num = alt.Chart(d).mark_text(fontSize=18).encode(x=ejec, y=yy, text='n:Q', color=alt.Color('escalon:N', scale=alt.Scale(domain=ROTULOS, range=LETRA), legend=None))
+    return (calor + marco + num).resolve_scale(color='independent').properties(width=alt.Step(96), height=alt.Step(56), title=alt.TitleParams(m, anchor='middle', fontSize=18, color=TINTA, font=FUENTE, fontWeight='bold', dy=-6))
 pa, pb = (int(((y == PET) & (P[m] == SOL)).sum()) for m in (A, B))
 fc = termina(alt.hconcat(matriz(A, True), matriz(B, False), spacing=36),
              'La confusión se concentra entre Petición y Solicitud de información',
              [f'De las {N[PET]} peticiones, {A} llama «solicitud de información» a {pa} y {B}, a {pb} (recuadro).',
-              'Cartas por tipo real (filas) y por respuesta del modelo (columnas). El tono es el porcentaje sobre el total real de cada fila · ' + NOTA])
+              'Cartas por tipo real (filas) y por respuesta del modelo (columnas). Cuanto más oscura la celda, mayor parte de su fila · ' + NOTA])
 
 if __name__ == '__main__':
     for g, n in ((fa, '05a_fallan_distinto'), (fb, '05b_peticiones_llamadas_solicitud'), (fc, '05c_matrices_de_confusion')): print(guarda(g, FIG/n))
