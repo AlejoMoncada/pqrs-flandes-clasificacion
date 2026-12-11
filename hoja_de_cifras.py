@@ -74,7 +74,7 @@ Alcance: {mil(E["cartas"])} cartas de los cinco tipos, seis modelos. BETO y LoRA
 - Ningún modelo acierta {E["ninguno_acierta"]} cartas ({str(round(100 * E["ninguno_acierta"] / E["cartas"], 1)).replace(".", ",")} %). Todos aciertan {E["todos_aciertan"]}.
 - En {E["misma_respuesta_equivocada"]} de esas {E["ninguno_acierta"]}, los seis dan la misma respuesta equivocada. Las más comunes: {pares}.
 
-Figura lista para usar: `figuras/05_analisis_de_errores.png`. Las demás: `01_distribucion_clases.png`, `02_f1_por_clase_tfidf.png`, `03_matriz_confusion_tfidf.png`, `04_comparacion_modelos.png`.
+Figuras listas para usar, en `figuras/` (PNG y SVG, mismo estilo que el video): `01a_distribucion_de_tipos`, `02a_f1_por_tipo_tfidf`, `03a_matriz_de_confusion_tfidf`, `04a_diferencia_frente_a_tfidf`, `05a_fallan_distinto`, `05b_peticiones_llamadas_solicitud`, `05c_matrices_de_confusion`. Las que no terminan en letra son la versión anterior.
 
 ## 5. Qué se puede afirmar y qué no
 
