@@ -166,6 +166,8 @@ parrafo(f'El código, los notebooks ejecutados y las predicciones de cada modelo
         f'BETO (revisión {rev(cb)}): tasa de aprendizaje {tasa(cb["tasa"])}, lote de {cb["lote"]}, hasta {cb["epocas_max"]} épocas con paciencia de {cb["paciencia"]}, {cb["max_tokens"]} tokens y {pc(cb["validacion_interna"], 0)} del estudio '
         f'como validación interna para detener el entrenamiento. LoRA: r = {cl["r"]}, alfa = {cl["alpha"]}, tasa {tasa(cl["tasa"])}, hasta {cl["epocas_max"]} épocas. '
         f'Generativos: revisión fija de cada modelo [5], 4 bits, semilla 42, ejemplos recortados a {ge["configuracion"]["palabras_ejemplo"]} palabras y cartas a {ge["configuracion"]["palabras_caso"]}. '
+        'Pesos: los de partida de BETO y de los modelos generativos se descargan de Hugging Face en la revisión indicada [5]; los pesos ajustados de BETO y de LoRA no se conservaron y se regeneran ejecutando el notebook 02 con las mismas semillas; '
+        'los coeficientes de la línea base van incluidos en el tablero de demostración. '
         'Cómputo: tarjetas Tesla T4 y NVIDIA L4 en Colab, y un Mac M4 para la línea base. Las versiones de las librerías se imprimen en los notebooks y el entorno local está en entorno.txt.')
 
 # ---------- Referencias ----------

@@ -66,6 +66,25 @@ Qué queda registrado y dónde:
 | Versiones de librerías y tarjeta gráfica | primera salida de cada notebook; entorno local en `entorno.txt` |
 | Predicción de cada modelo para cada carta (sin el texto) | `resultados/predicciones_*.csv` |
 
+### Dónde están los pesos de los modelos
+
+Este repositorio no guarda pesos de modelos de lenguaje: pesan varios gigabytes. Se obtienen así:
+
+- **Pesos de partida.** Se descargan de Hugging Face al ejecutar cada notebook, siempre en la misma revisión (la huella completa está en el campo `configuracion` de cada `resultados/metricas_*.json`):
+
+| Modelo | Repositorio en Hugging Face | Revisión |
+|---|---|---|
+| BETO (punto de partida de BETO y LoRA) | `dccuchile/bert-base-spanish-wwm-cased` | `c4d86612f51b` |
+| Qwen 2.5 7B | `Qwen/Qwen2.5-7B-Instruct` | `a09a35458c70` |
+| Gemma 4 12B | `google/gemma-4-12B-it` | `43c9d014b231` |
+| Ministral 3 8B | `mistralai/Ministral-3-8B-Instruct-2512-BF16` | `fb3313d27dd7` |
+| K2 Horizon 7B | `IFM/K2-Horizon-7B` | `4e551ff236ee` |
+| Nanbeige 4.3 3B | `Nanbeige/Nanbeige4.3-3B` | `2840e39d4ab7` |
+
+- **Pesos ajustados de BETO y de LoRA.** No se conservaron: son 15 entrenamientos de cada uno (5 grupos por 3 semillas). Se regeneran ejecutando el notebook 02 con las mismas semillas y particiones; sumando las tres semillas, el entrenamiento tomó unos 101 minutos para BETO y 65 para LoRA (tiempos en `resultados/metricas_beto.json` y `metricas_lora.json`). Lo que sí queda guardado es la predicción de cada uno para cada carta, en `resultados/predicciones_beto.csv` y `predicciones_lora.csv`.
+- **Modelos generativos.** No se entrenan, así que no producen pesos nuevos: se usan los de partida, cuantizados a 4 bits al cargarlos.
+- **TF-IDF con regresión logística.** Se reentrena en segundos con el notebook 01. Sus coeficientes están además dentro de `dashboard/dashboard.html`, con el vocabulario cifrado, que es lo que usa la demo.
+
 Los notebooks 01 y 07 corren en un computador normal. Los 02, 03, 04 y 06 necesitan GPU (se corrieron en Colab).
 Los gráficos nuevos se generan con:
 
