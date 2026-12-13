@@ -24,6 +24,8 @@ M = {n: lee(f) for n, f, _ in MODELOS}; prom = lambda n: M[n]['promedio_semillas
 empata = lambda n: dif(n)['ic95'][0] <= 0 <= dif(n)['ic95'][1]; emp = [n for n in M if empata(n)]; assert all(dif(n)['ic95'][1] < 0 for n in M if not empata(n))
 res = E['resumen']; tg = E['tfidf_vs_gemma']; pares = E['pares_misma_respuesta']; top = max(pares, key=pares.get); PET = base['clases_evaluables'][0]; nP = B1['por_clase'][PET]['n']; DEN = 'Denuncia'
 beto, lora, mini = M['BETO, ajuste completo'], M['BETO con LoRA'], M['Ministral 3 8B *']
+tasa = lambda v: f'{v:.5f}'.rstrip('0').replace('.', ',')
+EST = base['estabilidad_B1']; EB = base['errores_B1']; cb, cl = beto['configuracion'], lora['configuracion']; rev = lambda c: c['revision'][:7]
 qw, ge = M['Qwen 2.5 7B'], M['Gemma 4 12B']
 # Fallas de TF-IDF dentro de su 20 % más seguro: misma regla del notebook 07
 _b = pd.read_csv(R/'predicciones_base.csv'); _b = _b[_b.tipo.isin(base['clases_evaluables'])]; _seg = _b[_b.b1_confianza >= _b.b1_confianza.quantile(.8)]; F_SEG = float((_seg.b1 != _seg.tipo).mean())
@@ -97,7 +99,9 @@ parrafo([('Modelos. ', True), (
 parrafo([('Protocolo. ', True), (
     'Validación cruzada estratificada de cinco grupos, con los mismos grupos para todos los modelos; cada modelo, y el vocabulario de TF-IDF, se ajusta solo con los cuatro grupos de estudio. '
     'La medida principal es el macro-F1 sobre los cinco tipos, en el que cada tipo pesa lo mismo. Los intervalos del 95 % se obtienen por remuestreo estratificado con 1.000 repeticiones, '
-    'y la diferencia entre dos modelos se calcula sobre las mismas cartas (comparación pareada). BETO y LoRA se entrenan con tres semillas y se reporta el promedio, no la mejor.', False)])
+    'y la diferencia entre dos modelos se calcula sobre las mismas cartas (comparación pareada). BETO y LoRA se entrenan con tres semillas y se reporta el promedio, no la mejor. '
+    f'Como comprobación de que el resultado no depende del reparto, la línea base se repitió con otras dos particiones (macro-F1 de {n3(EST["particion_semilla_7"])} y {n3(EST["particion_semilla_2026"])}) '
+    f'y obligando a que los textos casi iguales queden en el mismo grupo ({n3(EST["casi_duplicados_agrupados"])}).', False)])
 
 # ---------- 4 ----------
 seccion('4. Resultados')
@@ -125,6 +129,12 @@ parrafo([('Errores. ', True), (
     f'El error más frecuente de los seis modelos analizados es el mismo (Figura 2): llamar «solicitud de información» a una petición, {res["TF-IDF"]["peticiones_llamadas_solicitud"]} veces en TF-IDF y '
     f'{res["Gemma 4"]["peticiones_llamadas_solicitud"]} en Gemma 4. Ningún modelo acierta {E["ninguno_acierta"]} cartas ({pc(E["ninguno_acierta"] / E["cartas"])}); en {E["misma_respuesta_equivocada"]} de ellas '
     f'los seis dan la misma respuesta equivocada, y en {pares[top]} esa respuesta es «{top}».', False)])
+parrafo([('Un error concreto y su causa probable. ', True), (
+    'En la demostración, un texto redactado por el equipo (no es una carta real) que empieza con «Denuncio que un vecino está construyendo sin licencia» recibe de TF-IDF la respuesta Queja con 24 % de confianza, '
+    f'y Denuncia queda en cuarto lugar con 12 %. La causa probable está en los datos de estudio: con {B1["por_clase"][DEN]["n"]} denuncias en total, cada modelo aprende con unas {round(B1["por_clase"][DEN]["n"] * 4 / 5)}, '
+    'y las palabras propias de una denuncia pesan menos que las que comparte con quejas y peticiones. La acción es doble: como la confianza es baja, el caso pasa a una persona, y el tipo necesita más ejemplos etiquetados. '
+    f'El segundo foco es la frontera entre Petición y Solicitud de información: concentra {EB["peticion_vs_solicitud_info"]} de los {EB["total"]} errores de TF-IDF ({pc(EB["proporcion"])}), '
+    'y allí la causa probable no es el modelo sino la etiqueta, porque hay textos casi iguales con tipos distintos.', False)])
 parrafo([('Otras medidas. ', True), (
     f'Los modelos generativos respondieron «Otro tipo», una salida que no corresponde a ninguno de los cinco tipos evaluados, en {qw["respuestas_otro_tipo"]} (Qwen 2.5), {ge["respuestas_otro_tipo"]} (Gemma 4) y '
     f'{mini["respuestas_otro_tipo"]} cartas (Ministral 3). En tiempo de respuesta, TF-IDF tarda {ms(base["latencia_p95_ms_mac"])} ms por solicitud (percentil 95) y BETO entre {ms(lat_beto[0])} y {ms(lat_beto[-1])} ms según el equipo; '
@@ -149,6 +159,14 @@ seccion('6. Conclusiones y siguiente experimento')
 parrafo('Para esta tarea recomendamos empezar con TF-IDF y revisión humana de los casos de baja confianza: rinde igual que los mejores modelos de lenguaje probados y cuesta mucho menos. '
         'Un modelo abierto y pequeño basta para empatar, pero ninguno está listo para operar sin supervisión. El siguiente experimento concreto es combinar TF-IDF con un modelo generativo en los mismos cinco grupos '
         'y compararlo con el mismo remuestreo pareado; en paralelo, volver a etiquetar con una guía escrita la frontera entre «Petición» y «Solicitud de información».')
+
+seccion('7. Reproducibilidad')
+parrafo(f'El código, los notebooks ejecutados y las predicciones de cada modelo están en github.com/AlejoMoncada/pqrs-flandes-clasificacion; los datos se descargan de [4]. '
+        f'Las particiones se guardan en resultados/particiones.csv (SHA-256 {cb["particiones_sha256"][:12]}…) y cada archivo de métricas registra esa huella. Semillas: 42, 7 y 2026. '
+        f'BETO (revisión {rev(cb)}): tasa de aprendizaje {tasa(cb["tasa"])}, lote de {cb["lote"]}, hasta {cb["epocas_max"]} épocas con paciencia de {cb["paciencia"]}, {cb["max_tokens"]} tokens y {pc(cb["validacion_interna"], 0)} del estudio '
+        f'como validación interna para detener el entrenamiento. LoRA: r = {cl["r"]}, alfa = {cl["alpha"]}, tasa {tasa(cl["tasa"])}, hasta {cl["epocas_max"]} épocas. '
+        f'Generativos: revisión fija de cada modelo [5], 4 bits, semilla 42, ejemplos recortados a {ge["configuracion"]["palabras_ejemplo"]} palabras y cartas a {ge["configuracion"]["palabras_caso"]}. '
+        'Cómputo: tarjetas Tesla T4 y NVIDIA L4 en Colab, y un Mac M4 para la línea base. Las versiones de las librerías se imprimen en los notebooks y el entorno local está en entorno.txt.')
 
 # ---------- Referencias ----------
 seccion('Referencias')

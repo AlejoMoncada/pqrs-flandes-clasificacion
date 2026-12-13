@@ -51,6 +51,21 @@ Se leen en ese orden. El principal es el **01** (datos, particiones y línea bas
 
 ## Reproducir
 
+Para repetir todo desde cero:
+
+1. Python 3.14 y las librerías de `entorno.txt` (`uv pip install -r entorno.txt`).
+2. Descargar los datos de [datos.gov.co](https://www.datos.gov.co/resource/gb9w-jt96) y guardarlos como `datos/pqrs_flandes_gb9w-jt96.xlsx`.
+3. Ejecutar los notebooks en orden. El 01 crea `resultados/particiones.csv`; todos los demás leen esas mismas particiones y registran su huella SHA-256 en su archivo de métricas.
+
+Qué queda registrado y dónde:
+
+| Qué | Dónde |
+|---|---|
+| Particiones | `resultados/particiones.csv` |
+| Semillas (42, 7 y 2026), hiperparámetros y revisión exacta de cada modelo | campo `configuracion` de cada `resultados/metricas_*.json` |
+| Versiones de librerías y tarjeta gráfica | primera salida de cada notebook; entorno local en `entorno.txt` |
+| Predicción de cada modelo para cada carta (sin el texto) | `resultados/predicciones_*.csv` |
+
 Los notebooks 01 y 07 corren en un computador normal. Los 02, 03, 04 y 06 necesitan GPU (se corrieron en Colab).
 Los gráficos nuevos se generan con:
 
