@@ -32,11 +32,27 @@ _b = pd.read_csv(R/'predicciones_base.csv'); _b = _b[_b.tipo.isin(base['clases_e
 dos = lambda v: f'{v:.2f}'.replace('.', ','); ms = lambda v: f'{v:.1f}'.replace('.', ','); lat_beto = sorted(beto['latencia_p95_ms'].values()); seg_gen = sorted(m_['segundos_por_solicitud'] for m_ in (qw, ge, mini))
 letras = {2: 'dos', 3: 'tres', 4: 'cuatro', 5: 'cinco'}; ne, nd = len(emp), len(M) - len(emp)
 
+# Pauta gráfica Unisabana, la misma de las entregas anteriores: Arial, azul Sabana #001C64, contraste #193F9E,
+# logotipo arriba, tablas con encabezado azul y filas alternas, pie con asignatura y número de página.
 doc = Document(); sec = doc.sections[0]; sec.page_width, sec.page_height = Inches(8.5), Inches(11)
-sec.left_margin = sec.right_margin = Inches(.9); sec.top_margin = sec.bottom_margin = Inches(.8)
-est = doc.styles['Normal']; est.font.name = 'Times New Roman'; est.font.size = Pt(11); est.element.rPr.rFonts.set(qn('w:eastAsia'), 'Times New Roman')
-est.paragraph_format.space_after = Pt(5); est.paragraph_format.line_spacing = 1.0
-TINTA, NOTA = RGBColor(0x14, 0x21, 0x3D), RGBColor(0xB2, 0x3A, 0x17)
+sec.left_margin = sec.right_margin = Inches(.85); sec.top_margin = Inches(.7); sec.bottom_margin = Inches(.75); sec.footer_distance = Inches(.35)
+est = doc.styles['Normal']; est.font.name = 'Arial'; est.font.size = Pt(9.5); est.element.rPr.rFonts.set(qn('w:eastAsia'), 'Arial')
+est.font.color.rgb = RGBColor(0x1A, 0x1A, 0x1A); est.paragraph_format.space_after = Pt(4); est.paragraph_format.line_spacing = 1.05
+TINTA, AZUL2, GRIS, NOTA = RGBColor(0x00, 0x1C, 0x64), RGBColor(0x19, 0x3F, 0x9E), RGBColor(0x59, 0x59, 0x59), RGBColor(0xB2, 0x3A, 0x17)
+
+def regla(p, color='001C64', grosor=12):
+    bd = OxmlElement('w:pBdr'); b = OxmlElement('w:bottom')
+    for k, v in (('val', 'single'), ('sz', str(grosor)), ('space', '4'), ('color', color)): b.set(qn(f'w:{k}'), v)
+    bd.append(b); p._p.get_or_add_pPr().append(bd)
+
+pie = sec.footer.paragraphs[0]; pie.alignment = AL.CENTER
+for t in ('Universidad de La Sabana · Maestría en Inteligencia Artificial · Modelos de lenguaje de gran escala   ·   ', None):
+    r = pie.add_run(t or ''); r.font.size = Pt(8); r.font.color.rgb = GRIS
+    if t is None:
+        for tipo, txt in (('begin', None), (None, 'PAGE'), ('end', None)):
+            if tipo: e = OxmlElement('w:fldChar'); e.set(qn('w:fldCharType'), tipo)
+            else: e = OxmlElement('w:instrText'); e.set(qn('xml:space'), 'preserve'); e.text = txt
+            r._r.append(e)
 
 def parrafo(partes, al=AL.JUSTIFY, z=None, color=None, tras=None, cursiva=False):
     """`partes`: cadena, o lista de (texto, negrita)."""
@@ -48,8 +64,9 @@ def parrafo(partes, al=AL.JUSTIFY, z=None, color=None, tras=None, cursiva=False)
         if color: r.font.color.rgb = color
     return p
 def seccion(t):
-    p = doc.add_paragraph(); p.paragraph_format.space_before = Pt(8); p.paragraph_format.space_after = Pt(3); p.paragraph_format.keep_with_next = True
-    r = p.add_run(t); r.bold = True; r.font.size = Pt(12); r.font.color.rgb = TINTA
+    p = doc.add_paragraph(); p.paragraph_format.space_before = Pt(7); p.paragraph_format.space_after = Pt(3); p.paragraph_format.keep_with_next = True
+    r = p.add_run(t); r.bold = True; r.font.size = Pt(11.5); r.font.color.rgb = TINTA
+    regla(p, '193F9E', 4)
 def completar(t): parrafo(f'Por completar: {t}', color=NOTA, cursiva=True, z=10)
 def figura(nombre, pie, ancho=6.1):
     p = doc.add_paragraph(); p.alignment = AL.CENTER; p.paragraph_format.space_after = Pt(2); p.paragraph_format.keep_with_next = True; p.add_run().add_picture(str(PF/'figuras'/f'{nombre}.png'), width=Inches(ancho))
@@ -58,16 +75,18 @@ def sombrea(celda, color):
     sh = OxmlElement('w:shd'); sh.set(qn('w:val'), 'clear'); sh.set(qn('w:color'), 'auto'); sh.set(qn('w:fill'), color); celda._tc.get_or_add_tcPr().append(sh)
 
 # ---------- Título ----------
-parrafo([('¿Supera un modelo de lenguaje a una línea base clásica al clasificar PQRS ciudadanas en español?', True)], al=AL.CENTER, z=16, color=TINTA, tras=4)
-parrafo('Juan Sebastián Bravo Espejo, Noel Eduardo Pérez Barrios, Edgar Julián Méndez Ortegón y William Alejandro Moncada Cifuentes', al=AL.CENTER, z=10.5, tras=0)
-parrafo('Maestría en Inteligencia Artificial, Universidad de La Sabana · Modelos de lenguaje de gran escala · Diciembre de 2026', al=AL.CENTER, z=10, tras=8)
+logo = doc.add_paragraph(); logo.alignment = AL.CENTER; logo.paragraph_format.space_after = Pt(2); logo.add_run().add_picture(str(D/'logo_unisabana.png'), width=Inches(2.3))
+parrafo('Maestría en Inteligencia Artificial · Modelos de lenguaje de gran escala · Informe técnico del proyecto final', al=AL.CENTER, z=8.5, color=GRIS, tras=6)
+parrafo([('¿Supera un modelo de lenguaje a una línea base clásica al clasificar PQRS ciudadanas en español?', True)], al=AL.CENTER, z=15, color=TINTA, tras=4)
+parrafo('Juan Sebastián Bravo Espejo, Noel Eduardo Pérez Barrios, Edgar Julián Méndez Ortegón y William Alejandro Moncada Cifuentes', al=AL.CENTER, z=9.5, tras=0)
+regla(parrafo('Chía, Cundinamarca · Diciembre de 2026', al=AL.CENTER, z=8.5, color=GRIS, tras=8), '001C64', 12)
 
 parrafo([('Resumen. ', True), (
     f'Comparamos una línea base clásica (TF-IDF con regresión logística) con dos familias de modelos de lenguaje para clasificar el tipo de {mil(C["sin_duplicados"])} solicitudes ciudadanas '
     f'de la Alcaldía de Flandes, Tolima: BETO entrenado (ajuste completo y LoRA) y modelos generativos abiertos con 15 ejemplos. Con validación cruzada de cinco grupos y comparación pareada, '
     f'la línea base obtiene un macro-F1 de {n3(B1["macro_f1"])} {ic(B1["ic95"])}. Ningún modelo la supera: {letras.get(ne, ne)} empatan y {letras.get(nd, nd)} quedan por debajo. '
     f'El error más frecuente de todos los modelos es llamar «solicitud de información» a una petición, y {E["ninguno_acierta"]} cartas ({pc(E["ninguno_acierta"] / E["cartas"])}) no las acierta ninguno. '
-    'Los resultados son compatibles con un límite impuesto por las etiquetas, hipótesis que queda por comprobar.', False)], z=10.5)
+    'Los resultados son compatibles con un límite impuesto por las etiquetas, hipótesis que queda por comprobar.', False)], z=9.5)
 
 # ---------- 1 ----------
 seccion('1. Introducción')
@@ -78,11 +97,15 @@ parrafo(f'La pregunta del proyecto es si un modelo de lenguaje asigna el tipo me
 
 # ---------- 2 ----------
 seccion('2. Estado del arte')
-parrafo('Para textos cortos, pesar palabras con TF-IDF y ajustar un clasificador lineal sigue siendo una línea base difícil de superar con pocos datos. BETO [1] es un modelo tipo BERT entrenado solo con texto en español, '
-        'que al ajustarse supera a los modelos multilingües en la mayoría de las tareas en que se evaluó. LoRA [2] congela los pesos del modelo y entrena matrices de bajo rango añadidas a cada capa, con una fracción de los parámetros. '
+parrafo('Para textos cortos, pesar palabras con TF-IDF [9] y ajustar un clasificador lineal sigue siendo una línea base difícil de superar con pocos datos. BERT [10] introdujo el preentrenamiento bidireccional '
+        'que luego se ajusta a cada tarea; BETO [1] es un modelo de ese tipo entrenado solo con texto en español, que al ajustarse supera a los modelos multilingües en la mayoría de las tareas en que se evaluó. '
+        'LoRA [2] congela los pesos del modelo y entrena matrices de bajo rango añadidas a cada capa, con una fracción de los parámetros. '
         'Los modelos generativos permiten una tercera vía: no entrenar y mostrar unos pocos ejemplos dentro de la instrucción.')
-completar('dos o tres antecedentes de clasificación de PQRS, quejas ciudadanas o textos administrativos en español, cada uno con su referencia comprobada en la fuente. No citar de memoria. '
-          'Añadir también la referencia de TF-IDF y la de BERT (ver «Referencias por comprobar»).')
+parrafo('Hay dos antecedentes cercanos. El Departamento Nacional de Planeación intentó clasificar por tipo de documento las PQRSD que recibe (ocho tipos, entre ellos petición, queja, reclamo, denuncia y solicitud de información) '
+        'combinando cinco formas de limpiar el texto, cuatro representaciones (entre ellas TF-IDF y Doc2Vec) y cinco clasificadores; obtuvo un poder de predicción bajo y concluyó que hacía falta estandarizar el registro '
+        'de las PQRSD o separar el análisis por canal de atención [7]. Nuestro proyecto toma esa segunda recomendación: usa un solo canal. En quejas de clientes, Blümel y Zaki [8] compararon clasificadores clásicos, '
+        'redes convolucionales, BiLSTM y BERT para priorizar quejas, y encontraron que BERT y TF-IDF con regresión logística obtenían el macro-F1 más alto. Ninguno de los dos compara, sobre las mismas cartas y con intervalos de confianza, '
+        'una línea base clásica con modelos de lenguaje ajustados y generativos en PQRS de una alcaldía, que es el aporte de este trabajo.')
 
 # ---------- 3 ----------
 seccion('3. Datos y método')
@@ -118,8 +141,9 @@ for k, a in enumerate(ANCHOS): t.columns[k].width = Inches(a)
 for i, fila in enumerate(FILAS):
     for k, v in enumerate(fila):
         q = t.cell(i, k); q.width = Inches(ANCHOS[k]); q.text = ''; p = q.paragraphs[0]; p.alignment = AL.LEFT if k == 0 else AL.CENTER; p.paragraph_format.space_after = Pt(0)
-        r = p.add_run(v); r.font.size = Pt(9); r.bold = i in (0, 2)
-        if i == 0: sombrea(q, 'DDE4E8')
+        r = p.add_run(v); r.font.size = Pt(8); r.bold = i in (0, 2)
+        if i == 0: sombrea(q, '001C64'); r.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
+        elif i % 2 == 0: sombrea(q, 'F4F4F4')
 parrafo('Tabla 1. Resultados sobre las mismas cartas. «Empate»: el intervalo de la diferencia incluye el cero. * Corrida exploratoria, posterior a los primeros resultados.', al=AL.CENTER, z=9.5, tras=6).paragraph_format.space_before = Pt(3)
 figura('04a_diferencia_frente_a_tfidf', 'Figura 1. Diferencia de macro-F1 de cada modelo frente a TF-IDF, con su intervalo del 95 %.', 5.6)
 parrafo([('Errores. ', True), (
@@ -152,7 +176,10 @@ parrafo([('Uso previsto y usos no recomendados. ', True), (
     'Siguiendo la práctica de documentar uso, evaluación y límites de un modelo [6], el uso previsto es proponer el tipo a quien clasifica y dejar a una persona los casos de baja confianza. '
     f'No lo usaríamos para asignar tipos sin revisión, ni para decidir plazos legales, ni en otro municipio u otro canal sin volver a evaluarlo, ni para detectar denuncias: la línea base encuentra {res["TF-IDF"]["denuncias_encontradas"]} de {res["TF-IDF"]["denuncias"]}. '
     f'Antes de llevarlo a un entorno real habría que medir el acuerdo entre personas, el desempeño en cartas nuevas y el error entre los casos que se asignarían solos: hoy, en el 20 % más seguro de TF-IDF, falla el {pc(F_SEG)}.', False)])
-completar('resultado de la prueba de acuerdo entre personas (anotacion/acuerdo.py), si alcanza a estar antes de la entrega. Si no, dejar el párrafo anterior como está.')
+parrafo([('Acuerdo entre personas. ', True), (
+    'La prueba quedó diseñada pero no se ejecutó antes de esta entrega, por lo que no se reporta ninguna cifra: 50 cartas de una muestra balanceada por tipo, cada una leída a ciegas por dos integrantes en parejas que rotan, '
+    'con el kappa de Fleiss como medida y un umbral de 0,60 fijado antes de anotar. Si el acuerdo entre personas queda por debajo de ese umbral en la frontera entre «Petición» y «Solicitud de información», '
+    'el techo observado se explicaría por las etiquetas y no por los modelos.', False)])
 
 # ---------- 6 ----------
 seccion('6. Conclusiones y siguiente experimento')
@@ -172,14 +199,18 @@ parrafo(f'El código, los notebooks ejecutados y las predicciones de cada modelo
 
 # ---------- Referencias ----------
 seccion('Referencias')
-REFS = ['[1] Cañete, J. et al. (2020). Spanish Pre-Trained BERT Model and Evaluation Data. PML4DC at ICLR 2020. arXiv:2308.02976.',
-        '[2] Hu, E. J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L. y Chen, W. (2021). LoRA: Low-Rank Adaptation of Large Language Models. arXiv:2106.09685.',
+REFS = ['[1] Cañete, J., Chaperon, G., Fuentes, R., Ho, J.-H., Kang, H. y Pérez, J. (2020). Spanish Pre-Trained BERT Model and Evaluation Data. PML4DC Workshop at ICLR 2020. arXiv:2308.02976.',
+        '[2] Hu, E. J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L. y Chen, W. (2022). LoRA: Low-Rank Adaptation of Large Language Models. ICLR 2022. arXiv:2106.09685.',
         '[3] Congreso de Colombia (2015). Ley 1755 de 2015, por medio de la cual se regula el derecho fundamental de petición. Artículo 14.',
-        '[4] Alcaldía de Flandes, Tolima. PQRS. Datos Abiertos Colombia, conjunto gb9w-jt96. https://www.datos.gov.co/resource/gb9w-jt96',
+        '[4] Alcaldía de Flandes, Tolima. Informe de peticiones, quejas, reclamos y solicitudes Alcaldía de Flandes. Datos Abiertos Colombia, conjunto gb9w-jt96. https://www.datos.gov.co/resource/gb9w-jt96',
         f'[5] Modelos, con su revisión, en Hugging Face: {beto["configuracion"]["modelo"]}; ' + '; '.join(M[n]['configuracion']['modelo'] for n in ('Qwen 2.5 7B', 'Gemma 4 12B', 'Ministral 3 8B *')) + '.',
-        '[6] Mitchell, M. et al. (2019). Model Cards for Model Reporting. FAT* ’19. https://doi.org/10.1145/3287560.3287596']
-for r in REFS: parrafo(r, al=AL.LEFT, z=9.5, tras=2)
-completar('referencias por comprobar antes de entregar: la lista completa de autores de [1] en arXiv; si [2] se cita como ICLR 2022, confirmarlo en OpenReview; el título exacto del conjunto en [4]; '
-          'y añadir, comprobadas, las de BERT (Devlin et al.) y TF-IDF (Spärck Jones). Borrar todas las notas «Por completar» y exportar a PDF: máximo 4 páginas.')
+        '[6] Mitchell, M. et al. (2019). Model Cards for Model Reporting. FAT* ’19. https://doi.org/10.1145/3287560.3287596',
+        '[7] Departamento Nacional de Planeación, Dirección de Desarrollo Digital (s. f.). Análisis y clasificación de las peticiones, quejas, reclamos, sugerencias y denuncias (PQRSD) radicadas en el DNP. '
+        'https://colaboracion.dnp.gov.co/CDT/Desarrollo%20Digital/Big%20Data/06%20PQRS/PQRSD_informe.pdf',
+        '[8] Blümel, J. y Zaki, M. (2022). Comparative Analysis of Classical and Deep Learning-based Natural Language Processing for Prioritizing Customer Complaints. '
+        'Proceedings of the 55th Hawaii International Conference on System Sciences. https://doi.org/10.24251/HICSS.2022.236',
+        '[9] Spärck Jones, K. (1972). A Statistical Interpretation of Term Specificity and Its Application in Retrieval. Journal of Documentation, 28(1), 11-21. https://doi.org/10.1108/eb026526',
+        '[10] Devlin, J., Chang, M.-W., Lee, K. y Toutanova, K. (2019). BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. NAACL-HLT 2019, 4171-4186. https://doi.org/10.18653/v1/N19-1423']
+for r in REFS: parrafo(r, al=AL.LEFT, z=8, tras=1)
 
 salida = D/'INFORME_BASE.docx'; doc.save(salida); print(salida)
