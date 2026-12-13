@@ -30,7 +30,7 @@ Todos están ejecutados y con sus salidas. Ninguno muestra textos de las solicit
 | `06_modelos_pequenos_con_ejemplos.ipynb` | Ministral 3 de 8B, K2-Horizon de 7B y Nanbeige de 3B (exploratorio) |
 | `07_analisis_de_errores.ipynb` | Dónde y cómo se equivoca cada modelo |
 
-Se leen en ese orden. El principal es el **01** (datos, particiones y línea base); el **07** reúne los resultados de todos y es el más útil para el informe, junto con la hoja de cifras. Cada notebook imprime sus versiones, su semilla y, cuando aplica, la revisión del modelo y la tarjeta gráfica; el 01 no imprime versiones de librerías: las del entorno local están en `entorno.txt`.
+Se leen en ese orden. El principal es el **01** (datos, particiones y línea base); el **07** reúne los resultados de todos y es el más útil para el informe, junto con la hoja de cifras. Cada notebook imprime sus versiones, su semilla y, cuando aplica, la revisión del modelo y la tarjeta gráfica; el entorno local completo está en `entorno.txt`.
 
 ## Carpetas
 
@@ -49,6 +49,25 @@ Se leen en ese orden. El principal es el **01** (datos, particiones y línea bas
 - **Las planillas de anotación y su clave**: contienen textos de solicitudes. Se comparten por aparte.
 - **Las voces y el video**: pesan demasiado y las voces son de personas. El video se comparte por enlace.
 
+## Acceso a pesos
+
+Este repositorio no guarda pesos de modelos de lenguaje: pesan varios gigabytes. Se obtienen así:
+
+- **Modelos base.** Vienen de Hugging Face y se descargan al ejecutar cada notebook, siempre en la misma revisión (la huella completa está en el campo `configuracion` de cada `resultados/metricas_*.json`):
+
+| Modelo | Repositorio en Hugging Face | Revisión |
+|---|---|---|
+| BETO (punto de partida de BETO y LoRA) | `dccuchile/bert-base-spanish-wwm-cased` | `c4d86612f51b` |
+| Qwen 2.5 7B | `Qwen/Qwen2.5-7B-Instruct` | `a09a35458c70` |
+| Gemma 4 12B | `google/gemma-4-12B-it` | `43c9d014b231` |
+| Ministral 3 8B | `mistralai/Ministral-3-8B-Instruct-2512-BF16` | `fb3313d27dd7` |
+| K2 Horizon 7B | `IFM/K2-Horizon-7B` | `4e551ff236ee` |
+| Nanbeige 4.3 3B | `Nanbeige/Nanbeige4.3-3B` | `2840e39d4ab7` |
+
+- **Modelos ajustados (BETO y LoRA).** No se publican, porque el notebook 02 los regenera con las mismas semillas (42, 7 y 2026) y las mismas particiones: son 15 entrenamientos de cada uno (5 grupos por 3 semillas) y, sumando las tres semillas, tomaron unos 101 minutos para BETO y 65 para LoRA (tiempos en `resultados/metricas_beto.json` y `metricas_lora.json`). Lo que sí queda guardado es la predicción de cada uno para cada carta, en `resultados/predicciones_beto.csv` y `predicciones_lora.csv`.
+- **Modelos generativos.** No se entrenan, así que no producen pesos nuevos: se usan los de partida, cuantizados a 4 bits al cargarlos.
+- **TF-IDF con regresión logística.** Se reentrena en segundos con el notebook 01. Sus coeficientes están además dentro de `dashboard/dashboard.html`, con el vocabulario cifrado, que es lo que usa la demo.
+
 ## Reproducir
 
 Para repetir todo desde cero:
@@ -65,25 +84,6 @@ Qué queda registrado y dónde:
 | Semillas (42, 7 y 2026), hiperparámetros y revisión exacta de cada modelo | campo `configuracion` de cada `resultados/metricas_*.json` |
 | Versiones de librerías y tarjeta gráfica | primera salida de cada notebook; entorno local en `entorno.txt` |
 | Predicción de cada modelo para cada carta (sin el texto) | `resultados/predicciones_*.csv` |
-
-### Dónde están los pesos de los modelos
-
-Este repositorio no guarda pesos de modelos de lenguaje: pesan varios gigabytes. Se obtienen así:
-
-- **Pesos de partida.** Se descargan de Hugging Face al ejecutar cada notebook, siempre en la misma revisión (la huella completa está en el campo `configuracion` de cada `resultados/metricas_*.json`):
-
-| Modelo | Repositorio en Hugging Face | Revisión |
-|---|---|---|
-| BETO (punto de partida de BETO y LoRA) | `dccuchile/bert-base-spanish-wwm-cased` | `c4d86612f51b` |
-| Qwen 2.5 7B | `Qwen/Qwen2.5-7B-Instruct` | `a09a35458c70` |
-| Gemma 4 12B | `google/gemma-4-12B-it` | `43c9d014b231` |
-| Ministral 3 8B | `mistralai/Ministral-3-8B-Instruct-2512-BF16` | `fb3313d27dd7` |
-| K2 Horizon 7B | `IFM/K2-Horizon-7B` | `4e551ff236ee` |
-| Nanbeige 4.3 3B | `Nanbeige/Nanbeige4.3-3B` | `2840e39d4ab7` |
-
-- **Pesos ajustados de BETO y de LoRA.** No se conservaron: son 15 entrenamientos de cada uno (5 grupos por 3 semillas). Se regeneran ejecutando el notebook 02 con las mismas semillas y particiones; sumando las tres semillas, el entrenamiento tomó unos 101 minutos para BETO y 65 para LoRA (tiempos en `resultados/metricas_beto.json` y `metricas_lora.json`). Lo que sí queda guardado es la predicción de cada uno para cada carta, en `resultados/predicciones_beto.csv` y `predicciones_lora.csv`.
-- **Modelos generativos.** No se entrenan, así que no producen pesos nuevos: se usan los de partida, cuantizados a 4 bits al cargarlos.
-- **TF-IDF con regresión logística.** Se reentrena en segundos con el notebook 01. Sus coeficientes están además dentro de `dashboard/dashboard.html`, con el vocabulario cifrado, que es lo que usa la demo.
 
 Los notebooks 01 y 07 corren en un computador normal. Los 02, 03, 04 y 06 necesitan GPU (se corrieron en Colab).
 Los gráficos nuevos se generan con:
