@@ -1,4 +1,4 @@
-"""Escena 9 · La misma carta, dos sellos (9a y 9b; 9c espera el acuerdo del grupo)."""
+"""Escena 9 · La misma carta, dos sellos (9a y 9b) y los límites del trabajo (9c)."""
 from tinta import *
 R = A.parent.parent/'resultados'
 def nota(n):
@@ -12,9 +12,9 @@ NOTAS = [('LoRA', nota('metricas_lora.json'), VERDE, HOJA), ('TF-IDF', f1(pd.rea
 x = pd.read_excel(next((A.parent.parent/'datos').glob('*.xlsx'))); x = x[x['Origen'] == 'PQRDS']; g = x.groupby('Descripción de la solicitud')['Tipo de solicitud']
 rep = [list(dict.fromkeys(v)) for _, v in g if len(v) > 1]; DIST = sorted((v for v in rep if len(v) > 1), key=len); assert (len(rep), len(DIST)) == (18, 6)
 COLT = {'Petición': MOSTAZA, 'Solicitud de información': ACERO, 'Queja': CORAL, 'Reclamo': VERDE, 'Denuncia': '#8c3b4a', 'Sugerencia': '#7a5c8e'}
-e = Escena(9, clips=['9a', '9b'], extra={'9a': .3})
+e = Escena(9, extra={'9a': .3, '9b': .4})
 T = e.t
-m = f'<path d="M-4000 -3000H16000V3000H-4000z" fill="{PAPEL}"/>'
+m = f'<path d="M-4000 -3000H20000V3000H-4000z" fill="{PAPEL}"/>'
 # A. Los tres quedan cerca
 nx = lambda v: -800 + 1600 * v
 m += f'<path d="{rasgado(-1400, 60, 1400, 420)}" fill="{TINTA}"/>' + texto(0, -420, 'La nota de cada modelo (macro-F1)', 84) + f'<path d="M-800 170H800" stroke="{PAPEL}" stroke-width="14" stroke-linecap="round"/>' + ''.join(f'<path d="M{nx(k / 10)} 148v44" stroke="{PAPEL}" stroke-width="7"/>' for k in range(11)) + texto(-800, 265, '0', 72, PAPEL) + texto(800, 265, '1', 72, PAPEL)
@@ -41,6 +41,14 @@ for j, (cl, c) in enumerate((('queja', CORAL), ('reclamo', VERDE))):
     y = -130 + 220 * j; m += f'<g transform="translate({Z - 850} {y})">{cartica(170, 118, HOJA, 7)}</g>' + texto(Z - 560, y + 24, 'queja', 84, mano=True) + G(f'cl{j}', Z - 200, y, caja(-135, -52, 270, 104, c, 7) + texto(0, 24, cl, 70, HOJA)) + (palomita if j == 0 else equis)(f'r{j}', Z + 60, y, 1.5)
 m += f'<g transform="translate({Z + 640} 620)">{personaje("modelo")}</g>'
 m += G('cinco', Z - 430, 234, f'<circle r="84" fill="{HOJA}" class="t"/>' + texto(0, 28, '5,0', 84, '#b23a17') + trazo('t5', 'M-94 54L94 -54', TINTA, 14))
+# E. Límites y usos que no recomendamos
+W = 16000; LIM = [('Etiquetas sin validar', 'Todavía'), ('Falta medir el acuerdo entre personas', 'medir'), ('1 municipio, 1 canal, 21 denuncias', 'municipio')]
+NO = [('Sin revisión humana', 'humana'), ('Para decidir plazos legales', 'plazos'), ('En otra alcaldía sin reevaluar', 'alcaldía')]
+m += f'<path d="{rasgado(W - 1150, -500, W + 1150, 330)}" fill="{TINTA}"/>' + sombra(W - 1050, -480, W + 1350, 310, 44, 300, '#34466e', 3, 1)
+m += G('hl', W - 520, -90, '<g transform="rotate(-1.5)">' + caja(-470, -330, 940, 660) + texto(0, -225, 'Límites', 80) + f'<path d="M-400 -185H400" class="f"/></g>')
+m += G('hn', W + 520, -90, '<g transform="rotate(1.5)">' + caja(-470, -330, 940, 660) + texto(0, -225, 'No lo usaríamos', 80, '#b23a17') + f'<path d="M-400 -185H400" class="f"/></g>')
+for k, (t, _) in enumerate(LIM): m += G(f'li{k}', 0, 0, f'<circle cx="{W - 930}" cy="{-120 + 150 * k}" r="14" fill="{TINTA}"/>' + texto(W - 890, -103 + 150 * k, t, 50, ancla='start'))
+for k, (t, _) in enumerate(NO): m += G(f'no{k}', 0, 0, texto(W + 170, -103 + 150 * k, t, 50, ancla='start')) + equis(f'x{k}', W + 110, -120 + 150 * k, .75)
 enc = T('9a', 'Encontramos'); b = T('9b'); si = T('9b', 'Si')
 e.anima(f'''
 gsap.set("#meta, [id^=md], #tit6, [id^=se], #igual, [id^=cl], #cinco", {{ opacity: 0 }}); gsap.set("[id^=s1], [id^=s4], [id^=s8], [id^=s9]", {{ opacity: 0 }});
@@ -51,11 +59,14 @@ tl.to("#tit18", {{ opacity: 0, duration: .15 }}, {T('9a', 'Seis')} - .1); brota(
 for (let i = 0; i < 18; i++) if (!{seis}.includes(i)) tl.to("#p" + i, {{ opacity: .25, duration: .25 }}, {T('9a', 'Seis')}); {seis}.forEach((i, k) => estampa("#s" + i, {T('9a', 'recibieron')} + .1 + k * .16));
 corta([{Y}, -85, .98], {b} - .1); mueve([{Y}, -70, 1.04], {b} - .1, {si} - .1, "none"); tl.fromTo("#gem0", {{ x: 430 }}, {{ x: 0, duration: .55, ease: "power3.inOut" }}, {b}).fromTo("#gem1", {{ x: -430 }}, {{ x: 0, duration: .55, ease: "power3.inOut" }}, {b}); brota("#igual", {b} + .5, .25);
 estampa("#se0", {T('9b', 'dos')} + .1); tiembla({T('9b', 'dos')} + .1, 10); estampa("#se1", {T('9b', 'sellos')} + .2); tiembla({T('9b', 'sellos')} + .2, 10);
-corta([{Z - 25}, -60, .92], {si} - .1); mueve([{Z - 25}, -60, .95], {si} - .1, FIN, "none");
+corta([{Z - 25}, -60, .92], {si} - .1); mueve([{Z - 25}, -60, .95], {si} - .1, {T('9c')} - .1, "none");
 brota("#cl0", {T('9b', 'respuestas')} - .2); brota("#cl1", {T('9b', 'respuestas')} + .15); traza("#r0", {T('9b', 'contradicen')} - .1, .25); traza("#r1", {T('9b', 'contradicen')} + .3, .25);
 tl.to("#pupilas", {{ x: -38, y: 24, duration: .3 }}, {T('9b', 'respuestas')}); tl.to("#cejaI", {{ rotation: -14, svgOrigin: "98 -1112", duration: .3 }}, {T('9b', 'estudiante')}).to("#cejaD", {{ rotation: 14, svgOrigin: "362 -1112", duration: .3 }}, {T('9b', 'estudiante')}); gsap.set("#aguja", {{ svgOrigin: "230 -590", rotation: 70 }});
 brota("#cinco", {T('9b', 'saca')}); traza("#t5", {T('9b', 'máxima')}, .3);
+gsap.set("[id^=li], [id^=no], #hn", {{ opacity: 0 }}); corta([{W}, -90, .88], {T('9c')} - .1); mueve([{W}, -90, .92], {T('9c')} - .1, FIN, "none");
+{''.join(f'aparece("#li{k}", {T("9c", w) - .1:.3f}, .35);' for k, (_, w) in enumerate(LIM))} brota("#hn", {T('9c', 'Por')} - .1, .4);
+{''.join(f'aparece("#no{k}", {T("9c", w) - .5:.3f}, .3); traza("#x{k}", {T("9c", w) - .1:.3f}, .3);' for k, (_, w) in enumerate(NO))}
 ''')
-e.suena('toque', *[T('9a', 'todos') + .2 * k for k in range(3)], *[T('9a', 'pista') + .1 + .1 * k for k in range(18)], *[T('9a', 'recibieron') + .1 + .16 * k for k in range(6)]); e.suena('sello', T('9b', 'dos') + .1, T('9b', 'sellos') + .2); e.suena('papel', b - .1, si - .2); e.suena('pluma', T('9b', 'contradicen'), T('9b', 'máxima'))
+e.suena('toque', *[T('9a', 'todos') + .2 * k for k in range(3)], *[T('9a', 'pista') + .1 + .1 * k for k in range(18)], *[T('9a', 'recibieron') + .1 + .16 * k for k in range(6)]); e.suena('sello', T('9b', 'dos') + .1, T('9b', 'sellos') + .2); e.suena('papel', b - .1, si - .2); e.suena('pluma', T('9b', 'contradicen'), T('9b', 'máxima'), *[T('9c', w) - .1 for _, w in NO]); e.suena('papel', T('9c') - .2); e.suena('toque', *[T('9c', w) - .1 for _, w in LIM])
 print([(n, round(v, 3)) for n, v, _, _ in NOTAS], [v[:2] for v in DIST])
 e.escribe(m, [0, -20, .92])

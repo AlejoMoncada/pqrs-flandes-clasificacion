@@ -128,15 +128,15 @@ Guion del video del proyecto final. Máximo permitido: 15 minutos.
 
 **12d.** Cuando seis modelos tan distintos se equivocan igual, vale la pena sospechar del examen, y no solo del estudiante. Para mejorar hay dos caminos: combinar un modelo que encuentra denuncias con uno que acierta peticiones, y aclarar la frontera entre petición y solicitud.
 
-## Escena 9 · La misma carta, dos sellos — Edgar (tinta) · ESPERAR 9c
+## Escena 9 · La misma carta, dos sellos — Edgar (tinta)
 
-*Se ve: dos cartas idénticas entran por ventanillas distintas y salen con sellos distintos.*
+*Se ve: dos cartas idénticas entran por ventanillas distintas y salen con sellos distintos. En 9c, una hoja de límites y tres usos tachados.*
 
 **9a.** ¿Por qué todos se quedan cerca de la misma nota? Encontramos una pista. En los datos hay dieciocho textos repetidos, palabra por palabra. Seis de ellos recibieron tipos distintos.
 
 **9b.** La misma carta, con dos sellos. Si el examen tiene respuestas que se contradicen, ni el mejor estudiante saca la nota máxima.
 
-**9c.** Entonces hicimos la prueba con nosotros. Cada una de cien cartas la leyeron dos personas, sin ver la respuesta original. [Coincidimos en __ de cada 100. Kappa de __. Si es menor que 0,60: «Si a nosotros nos cuesta ponernos de acuerdo, el límite no está solo en el modelo». Si es 0,60 o más: «Nosotros sí coincidimos: el modelo todavía tiene espacio para mejorar».]
+**9c.** Todavía no validamos las etiquetas. Que el techo venga de ahí sigue siendo una hipótesis. Y antes de operar falta medir si dos personas coinciden al clasificar cartas nuevas. Además, trabajamos con un solo municipio, un solo canal y apenas veintiuna denuncias. Por eso no lo usaríamos sin la revisión humana, ni para decidir plazos legales, ni en otra alcaldía sin volver a evaluarlo.
 
 ## Escena 10 · De vuelta a la primera carta — William (tinta)
 
