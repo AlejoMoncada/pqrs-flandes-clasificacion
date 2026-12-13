@@ -5,6 +5,7 @@ Todas las cifras salen de resultados/*.json; si cambia un resultado, se vuelve a
 """
 import json
 from pathlib import Path
+import pandas as pd
 from docx import Document
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH as AL
@@ -23,6 +24,10 @@ M = {n: lee(f) for n, f, _ in MODELOS}; prom = lambda n: M[n]['promedio_semillas
 empata = lambda n: dif(n)['ic95'][0] <= 0 <= dif(n)['ic95'][1]; emp = [n for n in M if empata(n)]; assert all(dif(n)['ic95'][1] < 0 for n in M if not empata(n))
 res = E['resumen']; tg = E['tfidf_vs_gemma']; pares = E['pares_misma_respuesta']; top = max(pares, key=pares.get); PET = base['clases_evaluables'][0]; nP = B1['por_clase'][PET]['n']; DEN = 'Denuncia'
 beto, lora, mini = M['BETO, ajuste completo'], M['BETO con LoRA'], M['Ministral 3 8B *']
+qw, ge = M['Qwen 2.5 7B'], M['Gemma 4 12B']
+# Fallas de TF-IDF dentro de su 20 % más seguro: misma regla del notebook 07
+_b = pd.read_csv(R/'predicciones_base.csv'); _b = _b[_b.tipo.isin(base['clases_evaluables'])]; _seg = _b[_b.b1_confianza >= _b.b1_confianza.quantile(.8)]; F_SEG = float((_seg.b1 != _seg.tipo).mean())
+dos = lambda v: f'{v:.2f}'.replace('.', ','); ms = lambda v: f'{v:.1f}'.replace('.', ','); lat_beto = sorted(beto['latencia_p95_ms'].values()); seg_gen = sorted(m_['segundos_por_solicitud'] for m_ in (qw, ge, mini))
 letras = {2: 'dos', 3: 'tres', 4: 'cuatro', 5: 'cinco'}; ne, nd = len(emp), len(M) - len(emp)
 
 doc = Document(); sec = doc.sections[0]; sec.page_width, sec.page_height = Inches(8.5), Inches(11)
@@ -120,6 +125,10 @@ parrafo([('Errores. ', True), (
     f'El error más frecuente de los seis modelos analizados es el mismo (Figura 2): llamar «solicitud de información» a una petición, {res["TF-IDF"]["peticiones_llamadas_solicitud"]} veces en TF-IDF y '
     f'{res["Gemma 4"]["peticiones_llamadas_solicitud"]} en Gemma 4. Ningún modelo acierta {E["ninguno_acierta"]} cartas ({pc(E["ninguno_acierta"] / E["cartas"])}); en {E["misma_respuesta_equivocada"]} de ellas '
     f'los seis dan la misma respuesta equivocada, y en {pares[top]} esa respuesta es «{top}».', False)])
+parrafo([('Otras medidas. ', True), (
+    f'Los modelos generativos respondieron «Otro tipo», una salida que no corresponde a ninguno de los cinco tipos evaluados, en {qw["respuestas_otro_tipo"]} (Qwen 2.5), {ge["respuestas_otro_tipo"]} (Gemma 4) y '
+    f'{mini["respuestas_otro_tipo"]} cartas (Ministral 3). En tiempo de respuesta, TF-IDF tarda {ms(base["latencia_p95_ms_mac"])} ms por solicitud (percentil 95) y BETO entre {ms(lat_beto[0])} y {ms(lat_beto[-1])} ms según el equipo; '
+    f'los generativos, entre {dos(seg_gen[0])} y {dos(seg_gen[-1])} s por solicitud, medidos en tarjetas distintas y por eso no comparables entre sí.', False)])
 figura('05b_peticiones_llamadas_solicitud', f'Figura 2. Qué respondió cada modelo en las {nP} cartas cuyo tipo real es Petición. BETO y LoRA con la semilla 42.', 5.6)
 
 # ---------- 5 ----------
@@ -128,7 +137,11 @@ parrafo('Lo medido es que, con estos datos y este protocolo, entrenar un modelo 
         'coincidan en la misma respuesta equivocada es compatible con etiquetas originales discutibles en la frontera entre «Petición» y «Solicitud de información», lo que pondría un techo común a todos. '
         'La prueba de acuerdo entre personas, que es la que puede respaldar o descartar esa lectura, todavía no tiene resultados.')
 parrafo(f'Límites: un solo municipio y un solo canal; solo {B1["por_clase"][DEN]["n"]} denuncias, con un intervalo muy ancho; etiquetas sin validar; los modelos generativos se probaron una sola vez; '
-        f'y los tiempos no son comparables entre modelos porque se midieron en tarjetas distintas (Ministral 3 respondió en {n3(mini["segundos_por_solicitud"])[:-1]} s por solicitud en una L4).')
+        f'y los tiempos no son comparables entre modelos porque se midieron en tarjetas distintas (Ministral 3 respondió en {dos(mini["segundos_por_solicitud"])} s por solicitud en una L4).')
+parrafo([('Uso previsto y usos no recomendados. ', True), (
+    'Siguiendo la práctica de documentar uso, evaluación y límites de un modelo [6], el uso previsto es proponer el tipo a quien clasifica y dejar a una persona los casos de baja confianza. '
+    f'No lo usaríamos para asignar tipos sin revisión, ni para decidir plazos legales, ni en otro municipio u otro canal sin volver a evaluarlo, ni para detectar denuncias: la línea base encuentra {res["TF-IDF"]["denuncias_encontradas"]} de {res["TF-IDF"]["denuncias"]}. '
+    f'Antes de llevarlo a un entorno real habría que medir el acuerdo entre personas, el desempeño en cartas nuevas y el error entre los casos que se asignarían solos: hoy, en el 20 % más seguro de TF-IDF, falla el {pc(F_SEG)}.', False)])
 completar('resultado de la prueba de acuerdo entre personas (anotacion/acuerdo.py), si alcanza a estar antes de la entrega. Si no, dejar el párrafo anterior como está.')
 
 # ---------- 6 ----------
@@ -143,7 +156,8 @@ REFS = ['[1] Cañete, J. et al. (2020). Spanish Pre-Trained BERT Model and Evalu
         '[2] Hu, E. J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L. y Chen, W. (2021). LoRA: Low-Rank Adaptation of Large Language Models. arXiv:2106.09685.',
         '[3] Congreso de Colombia (2015). Ley 1755 de 2015, por medio de la cual se regula el derecho fundamental de petición. Artículo 14.',
         '[4] Alcaldía de Flandes, Tolima. PQRS. Datos Abiertos Colombia, conjunto gb9w-jt96. https://www.datos.gov.co/resource/gb9w-jt96',
-        f'[5] Modelos, con su revisión, en Hugging Face: {beto["configuracion"]["modelo"]}; ' + '; '.join(M[n]['configuracion']['modelo'] for n in ('Qwen 2.5 7B', 'Gemma 4 12B', 'Ministral 3 8B *')) + '.']
+        f'[5] Modelos, con su revisión, en Hugging Face: {beto["configuracion"]["modelo"]}; ' + '; '.join(M[n]['configuracion']['modelo'] for n in ('Qwen 2.5 7B', 'Gemma 4 12B', 'Ministral 3 8B *')) + '.',
+        '[6] Mitchell, M. et al. (2019). Model Cards for Model Reporting. FAT* ’19. https://doi.org/10.1145/3287560.3287596']
 for r in REFS: parrafo(r, al=AL.LEFT, z=9.5, tras=2)
 completar('referencias por comprobar antes de entregar: la lista completa de autores de [1] en arXiv; si [2] se cita como ICLR 2022, confirmarlo en OpenReview; el título exacto del conjunto en [4]; '
           'y añadir, comprobadas, las de BERT (Devlin et al.) y TF-IDF (Spärck Jones). Borrar todas las notas «Por completar» y exportar a PDF: máximo 4 páginas.')

@@ -156,9 +156,12 @@ demo('Demo: una denuncia que pasa a revisión humana', 'fallo.png',
 s = lamina('Hay cartas que ningún modelo acierta, y eso apunta a las etiquetas', EDG, 'Medido: las cifras. Interpretación: que seis modelos distintos coincidan en la misma respuesta equivocada es compatible con etiquetas discutibles. Falta medir el acuerdo entre personas.')
 for k, (a, b) in enumerate([(E['ninguno_acierta'], f'cartas que no acierta ninguno de los seis modelos: {coma(100 * E["ninguno_acierta"] / E["cartas"], 1)} %'),
                             (E['misma_respuesta_equivocada'], 'de ellas, los seis dan la misma respuesta equivocada'), (pares[par_top], f'de esas son «{par_top}»')]): dato(s, .7 + k * 4.1, 1.95, 3.7, miles(a), b)
-tarjeta(s, .7, 4.0, 7.2, 2.5); texto(s, 'Límites', 1.0, 4.2, 6.6, .45, 22, FOCO_TEXTO, True, fuente=TIT)
-texto(s, ['Un solo municipio.', f'Solo {GE.N[GE.DEN]} denuncias: su intervalo es muy ancho.', 'Etiquetas originales sin validar.', 'Los modelos generativos se probaron una sola vez.'], 1.0, 4.8, 6.6, 1.6, 16, tras=4)
-caja(s, 8.2, 4.0, 4.4, 2.5, 'Es una hipótesis, no una conclusión: falta medir si dos personas coinciden al etiquetar.', TINTA, PAPEL, 18)
+tarjeta(s, .7, 3.75, 5.8, 3.0); texto(s, 'Límites', 1.0, 3.92, 5.2, .45, 22, FOCO_TEXTO, True, fuente=TIT)
+texto(s, ['Un solo municipio y un solo canal.', f'Solo {GE.N[GE.DEN]} denuncias: su intervalo es muy ancho.', 'Los modelos generativos se probaron una sola vez.',
+          'Etiquetas sin validar. Que el techo venga de ahí es una hipótesis: falta medir si dos personas coinciden.'], 1.0, 4.5, 5.2, 2.1, 15, tras=4)
+tarjeta(s, 6.8, 3.75, 5.8, 3.0, TINTA); texto(s, 'Dónde no lo usaríamos', 7.1, 3.92, 5.2, .45, 22, '#F3B8A6', True, fuente=TIT)
+texto(s, ['Para asignar el tipo sin revisión humana.', 'Para decidir plazos legales.', 'En otro municipio u otro canal sin volver a evaluarlo.',
+          'Antes de operar: medir el acuerdo entre personas y el error en cartas nuevas.'], 7.1, 4.5, 5.2, 2.1, 15, PAPEL, tras=4)
 
 # 12 · Cierre
 s = P.slides.add_slide(P.slide_layouts[5]); fondo(s, TINTA); t = s.shapes.title; t.left, t.top, t.width, t.height = I(.7), I(.45), I(11.9), I(1.25)

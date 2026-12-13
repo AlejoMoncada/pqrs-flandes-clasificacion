@@ -30,7 +30,7 @@ Todos están ejecutados y con sus salidas. Ninguno muestra textos de las solicit
 | `06_modelos_pequenos_con_ejemplos.ipynb` | Ministral 3 de 8B, K2-Horizon de 7B y Nanbeige de 3B (exploratorio) |
 | `07_analisis_de_errores.ipynb` | Dónde y cómo se equivoca cada modelo |
 
-Para el informe, el más útil es el **07** junto con la hoja de cifras.
+Se leen en ese orden. El principal es el **01** (datos, particiones y línea base); el **07** reúne los resultados de todos y es el más útil para el informe, junto con la hoja de cifras. Cada notebook imprime sus versiones, su semilla y, cuando aplica, la revisión del modelo y la tarjeta gráfica; el 01 no imprime versiones de librerías: las del entorno local están en `entorno.txt`.
 
 ## Carpetas
 
