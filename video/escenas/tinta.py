@@ -57,13 +57,16 @@ def efecto(tipo):
     if tipo == 'pluma': t = k(.6); return .04 * ruido(.6, 2200, 7500)[:len(t)] * (.25 + .75 * np.abs(np.sin(2 * np.pi * 4.5 * t)) ** 1.5) * np.minimum(1, np.minimum(t, .6 - t) / .05)
     raise KeyError(tipo)
 
+# Párrafos que no usan la grabación de su autor: 12b no se grabó; en 3a, 12c y 9c la transcripción no confirma la cifra o el final del guion
+REEMPLAZO = {'3a': 'guia', '12b': 'guia', '12c': 'guia', '9c': 'guia'}
+
 class Escena:
     def __init__(s, n, voz=None, inicio=.5, aire=.45, cola=1.0, extra={}, clips=None):
         """extra: segundos adicionales de silencio después de un clip, por ejemplo {'2a': .8}."""
         s.n = n; s.clips = clips or [c for c in GUION if c[:-1] == str(n)]; quien = voz or QUIEN[str(n)]
-        s.dir = A/'assets/voz'/quien
-        if not all((s.dir/f'{c}.json').exists() for c in s.clips): s.dir = A/'assets/voz/guia'
-        s.d = {c: json.loads((s.dir/f'{c}.json').read_text()) for c in s.clips}; s.v = {}; t = inicio
+        s.dir = A/'assets/voz'/quien          # cada clip que falte en la voz de la persona usa la voz guía
+        s.dirs = {c: A/'assets/voz'/REEMPLAZO[c] if c in REEMPLAZO else s.dir if (s.dir/f'{c}.json').exists() else A/'assets/voz/guia' for c in s.clips}
+        s.d = {c: json.loads((s.dirs[c]/f'{c}.json').read_text()) for c in s.clips}; s.v = {}; t = inicio
         for c in s.clips: s.v[c] = t; t += s.d[c]['duracion'] + aire + extra.get(c, 0)
         s.total = round(t - aire + cola, 2); s.sonidos = []; s.js = []; s.subs = []
     def t(s, clip, palabra=None, k=0, mas=0.0):
@@ -108,7 +111,7 @@ class Escena:
     def escribe(s, mundo, camara, defs='', encima='', fondo=PAPEL, sub_arriba=(), capa=''):
         """sub_arriba: intervalos (desde, hasta) en que el subtítulo va arriba para no tapar el dibujo."""
         subs = ''.join(f'<div id="sub{i}" class="clip" data-start="{a:.3f}" data-duration="{max(.2, z - a):.3f}" data-track-index="2"><p class="sub{" arriba" if any(p <= a < q for p, q in sub_arriba) else ""}"><span>{x}</span></p></div>\n' for i, (a, z, x) in enumerate(s.subtitulos()))
-        voces = ''.join(f'<audio id="voz-{c}" data-start="{s.v[c]:.3f}" data-duration="{s.d[c]["duracion"]:.3f}" data-track-index="4" src="{(s.dir/f"{c}.wav").relative_to(A)}"></audio>\n' for c in s.clips)
+        voces = ''.join(f'<audio id="voz-{c}" data-start="{s.v[c]:.3f}" data-duration="{s.d[c]["duracion"]:.3f}" data-track-index="4" src="{(s.dirs[c]/f"{c}.wav").relative_to(A)}"></audio>\n' for c in s.clips)
         html = PLANTILLA
         for k, v in dict(TOTAL=f'{s.total}', DEFS=defs, MUNDO=mundo, ENCIMA=encima, CAPA=capa, SUBS=subs, VOCES=voces, FONDO=fondo, CAMARA=json.dumps(camara), ANIMA='\n'.join(s.js), NUM=str(s.n)).items(): html = html.replace(f'@@{k}@@', v)
         (A/'index.html').write_text(html)
@@ -117,7 +120,7 @@ class Escena:
             if tipo == 'sello': t -= .01
             e = efecto(tipo); i = int(t * SR); x[i:i + len(e)] += e[:len(x) - i]
         with wave.open(str(A/'assets/sonido.wav'), 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x[:int(s.total * SR)], -.9, .9) * 32767).astype('<i2').tobytes())
-        print(f'escena {s.n}: {s.total} s, voz de {s.dir.name}')
+        print(f'escena {s.n}: {s.total} s, voz de', ', '.join(f'{c} {d.name}' for c, d in s.dirs.items()))
 
 PLANTILLA = '''<!doctype html>
 <html lang="es" data-resolution="landscape"><head>
